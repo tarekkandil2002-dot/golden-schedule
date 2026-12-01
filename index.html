@@ -954,6 +954,12 @@ html.zm dialog,html.zm .rpv,html.zm .cvpv{touch-action:pan-x pan-y pinch-zoom}
 .glk.on{background:#FEF3C7;border-color:#F59E0B;color:#92400E}.glk.on .glkb{background:#B45309}
 .glist.glock .gdel{background:#E5E7EB!important;border-color:#D1D5DB!important;color:#9CA3AF!important;pointer-events:none}.glist.glock .gbtn{pointer-events:none}
 .glist:not(.glock) .gdel[data-ge]{background:#DBEAFE;border-color:#BFDBFE;color:#1E3A8A}.glist:not(.glock) .gdel[data-gx]{background:#DCFCE7;border-color:#BBF7D0;color:#14532D}.glist:not(.glock) .gdel[data-gd]{background:#FEE2E2;border-color:#FECACA;color:#991B1B}
+#dlgC .rtab button.ppn{border:2px dashed #10B981!important;background:#ECFDF5!important;color:#047857!important}
+#dlgC .rtab button.ppn.on{background:#10B981!important;color:#fff!important}
+#dlgC .rtab button.ppt{background:#E0F2FE!important;color:#0C4A6E!important}
+#dlgC .rtab button.ppt.on{background:var(--blue)!important;color:#fff!important}
+
+.hdr-logo,.hdr-logo *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.hdr-logo{touch-action:none;pointer-events:auto!important}.hdr-logo img{pointer-events:none;-webkit-user-drag:none}
 
 </style>
 </head>
@@ -1016,7 +1022,7 @@ html.zm dialog,html.zm .rpv,html.zm .cvpv{touch-action:pan-x pan-y pinch-zoom}
   <div class="dk"><button class="cir" id="icsBtn" type="button" style="background:linear-gradient(135deg,#3B82F6,#1D4ED8)" aria-label="تصدير للتقويم"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button><span>التقويم</span></div>
   <div class="dk"><button class="cir" id="bkBtn" type="button" style="background:linear-gradient(135deg,#14B8A6,#0F766E)" aria-label="نسخة احتياطية"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg><i class="dot" hidden></i></button><span>نسخة احتياطية</span></div>
   <div class="dk"><button class="cir" id="setBtn" type="button" style="background:linear-gradient(135deg,#F59E0B,#D97706)" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg></button><span>الإعدادات</span></div>
-  <div class="dk"><button class="cir" id="clAddBtn" type="button" style="background:linear-gradient(135deg,#334155,#0F172A)" aria-label="وضع المطور"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></button><span>وضع المطور</span></div>
+  <div class="dk" style="display:none"><button class="cir" id="clAddBtn" type="button" style="background:linear-gradient(135deg,#334155,#0F172A)" aria-label="وضع المطور"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></button><span>وضع المطور</span></div>
 </nav>
 
 <dialog id="dlgW">
@@ -1166,6 +1172,11 @@ html.zm dialog,html.zm .rpv,html.zm .cvpv{touch-action:pan-x pan-y pinch-zoom}
     <div class="acts"><button class="btn" id="iDo" type="button">استيراد من الكود</button><button class="btn ghost" id="iShow" type="button">كود جدولي الحالي</button></div>
     <div class="acts"><button class="btn ghost" id="iUndo" type="button" hidden>↩ تراجع عن آخر استيراد صورة</button></div>
     <div class="acts"><button class="btn ghost" id="iClose" type="button">إغلاق</button></div>
+     <div style="margin:16px 0;padding:16px;border-radius:18px;border:2px solid #6D28D9;background:var(--glass-soft)"><b style="font-size:17px">👥 قوائم الفصول (من Tarek)</b><div class="note" style="margin-top:6px">البرنامج بياخد فصول جدولك بس.</div>
+      <label for="ciEnc" class="btn" style="display:block;text-align:center;margin-top:10px;background:linear-gradient(135deg,#7C3AED,#6D28D9);color:#fff;cursor:pointer">🔒 استيراد ملف مشفّر</label><input type="file" id="ciEnc" accept=".json,application/json,text/plain" style="display:none">
+      <input type="password" id="ciPw" autocomplete="off" placeholder="كلمة سر الملف" style="width:100%;box-sizing:border-box;margin-top:10px;padding:12px;font-size:16px;text-align:center;border-radius:12px;border:2px solid #CBD5E1">
+      <label for="ciXls" class="btn" style="display:block;text-align:center;margin-top:10px;background:linear-gradient(135deg,#0D9488,#0F766E);color:#fff;cursor:pointer">📄 استيراد Excel عادي</label><input type="file" id="ciXls" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none">
+      <div class="note" id="ciMsg" style="font-weight:700;color:var(--blue);margin-top:8px"></div></div>
   </div>
 </dialog>
 
@@ -1191,7 +1202,7 @@ html.zm dialog,html.zm .rpv,html.zm .cvpv{touch-action:pan-x pan-y pinch-zoom}
 
 <dialog id="dlg2" class="full-dlg">
   <div class="cH"><span>⚙️ الإعدادات</span><button id="sCloseTop" type="button" aria-label="إغلاق">✕</button></div>
-  <div style="padding:8px 14px 0"><button type="button" id="mySubBtn" class="btn alt" style="width:100%">📘 مادتي (تغيير)</button></div>
+  <div style="padding:8px 14px 0"><button type="button" id="mySubBtn" class="btn alt" style="width:100%">📘 مادتي (تغيير)</button><button type="button" id="setImpBtn" class="btn alt" style="width:100%;margin-top:8px">📥 استيراد (جدول / قوائم الفصول)</button></div>
   <div class="dlg-body">
     <h4 style="margin-top:4px">بيانات الجدول</h4>
     <div class="dlg-grid2">
@@ -1865,7 +1876,7 @@ $('#wSkip').onclick=()=>$('#dlgW').close();
 $('#sGuide').onclick=()=>{$('#dlg2').close();wOpen()};
 /* ---- نسخة احتياطية / استرجاع ---- */
 function bkMsg(t){const m=$('#bMsg');if(m&&$('#dlgB').open){m.style.color='';m.textContent=t}else toast(t)}
-const APPV='126';
+const APPV='129';
 $('#appVer').textContent=+APPV>=100?'1.'+(+APPV-99):'v'+APPV;
 function bkMark(){S.lastBk=Date.now();S.lastBackup=todayISO();save();bkWhenShow();try{bkDot()}catch(e){}}
 function bkWhenShow(){const e=$('#bkWhen');if(!e)return;e.textContent=S.lastBk?'آخر نسخة احتياطية: '+new Date(S.lastBk).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'لسه مفيش نسخة احتياطية اتعملت.'}
@@ -2593,7 +2604,7 @@ const eh=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 function RR(c){S.rec=S.rec||{};const q=S.rec[c]=S.rec[c]||{names:[],start:'',vac:[],mk:{},gr:{},ex:{},weak:[],r26:[],tot:false,cnt:'',lbl:{},shift:{},mx:[5,5,10,5]};q.lbl=q.lbl||{};q.shift=q.shift||{};q.mx=q.mx||[5,5,10,5];return q}
 
 /* ---- v102: المواد الدراسية. بيانات كل مادة جوه نفس سجل الفصل بمفاتيح بادئتها كود المادة (مثلا en$mk) ---- */
-const SUBS=[['ar','عربي'],['en','انجليزي'],['ma','رياضيات'],['sc','علوم'],['ss','دراسات'],['te','تكنولوجيا'],['sk','مهارات'],['fa','تربية فنية'],['pe','تربية رياضية'],['is','دين إسلامية'],['ch','دين مسيحية'],['mu','تربية موسيقية']];
+const SUBS=[['ar','عربي'],['en','انجليزي'],['ma','رياضيات'],['sc','علوم'],['ss','دراسات'],['te','تكنولوجيا'],['sk','مهارات'],['fa','تربية فنية'],['pe','تربية رياضية'],['is','دين إسلامية'],['ch','دين مسيحية'],['mu','تربية موسيقية'],['cp','كمبيوتر']];
 const SUB_PER=['mk','gr','ga','ex','ex2','weak','mx','lbl','tot'],SUB_IDX=['mk','gr','ga','ex','ex2'];
 const SUB_DEF={mk:()=>({}),gr:()=>({}),ex:()=>({}),weak:()=>[],mx:()=>[5,5,10,5],lbl:()=>({}),tot:()=>false};
 const SD_PFX=[''].concat(SUBS.map(x=>x[0]+'$'));
@@ -3024,20 +3035,25 @@ const TABC={home:'#ec4899',names:'#f59e0b',att:'#10b981',gr:'#8b5cf6',mon:'#f973
 const SECS=[['home','الدروس'],['names','الأسماء'],['att','الغياب'],['gr','الدرجات'],['mon','المتوسطات'],['weak','الضعاف'],['r26','26 قرائية'],['prep','الاعداد'],['cov','الغلاف'],['covm','المحضر']];
 const tabIco=k=>TABI[k]?'<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">'+TABI[k]+'</svg>':'';
 const TABS=[['home','📖 الدروس والواجب'],['names','الأسماء'],['att','الغياب'],['gr','الدرجات'],['mon','متوسطات الشهور'],['weak','الضعاف'],['r26','26 قرائية'],['prep','📝 الاعداد اليومي'],['cov','🎨 الغلاف'],['covm','📜 المحضر']];
+function subTabs(){let L=TABS;if(SUBJ&&SUBJ!=='en'&&SUBJ!=='ma')L=TABS.filter(t=>!['weak','r26','prep'].includes(t[0]));
+  if(SUBJ)L=[['ppnew','＋ ورقة']].concat(ppList().map(p=>['pp:'+p.id,p.nm||'ورقة'])).concat(L);return L}
 let CCO=false,CCL=null,RMODE=false,TDV=false,TDT=0;const ND={};
 function rShow(on){RMODE=on;$('#rWrap').hidden=!on;$('#cMain').hidden=on}
 function rRender(){if(RV!=='names'||RC!==_nlRC)NEDIT=false;_nlRC=RC;const r=R(RC);if(RV==='cov')window.__cvSec='cover';if(RV==='covm')window.__cvSec='min';
   $('#rT').textContent='📋 فصل '+RC;
-  $('#rTab').innerHTML=TABS.map(t=>'<button type="button" data-v="'+t[0]+'" class="'+(RV===t[0]?'on':'')+'">'+tabIco(t[0])+t[1].replace(/^[^\u0600-\u06FF0-9]+/,'')+'</button>').join('');
-  const mp={names:vNames,att:vAtt,gr:vGr,mon:vMon,sum:vSum,weak:vWeak,r26:vR26,prep:vPrep,cov:vCov,covm:vCov};
-  const keep=$('#rBody').scrollTop;const _rv=RV;const _bad=subBad(r);if(_bad){$('#rBody').innerHTML=subRib()+'<div class="rn" style="padding:20px;text-align:center;font-weight:800;color:#b91c1c">مش هعرض بيانات '+eh(subName(SUBJ))+' لأن الأسماء اتغيّرت من غير ما الغياب والدرجات يتحركوا معاها ('+_bad+' خانة بعد آخر اسم). مفيش حاجة اتمسحت. استرجع من النسخة الاحتياطية أو كلّم الدعم.</div>';return}$('#rBody').innerHTML=subRib()+(['names','att','gr','mon','sum'].includes(RV)?gmBar(r):'')+(r.names.length||RV==='names'||RV==='weak'||RV==='r26'||RV==='prep'||RV==='cov'||RV==='covm'?mp[RV](r):'<div class="rn" style="text-align:center;padding:24px">ضيف أسماء الطلاب الأول من تبويب «الأسماء».</div>');$('#rBody').scrollTop=keep;
+  if(SUBJ&&SUBJ!=='en'&&SUBJ!=='ma'&&['weak','r26','prep'].includes(RV))RV='att';
+  if(/^pp:/.test(RV)&&!(SUBJ&&ppList().some(p=>'pp:'+p.id===RV)))RV='ppnew';if(RV==='ppnew'&&!SUBJ)RV='att';
+  {const sb=$('#rSub'),dev=!!(SUBJ&&window.__devAllSubj&&window.__devAllSubj());if(sb){sb.hidden=!dev;sb.innerHTML=dev?SUBS.map(x=>{const g=SUB_G[x[0]];return'<button type="button" data-sv="'+x[0]+'" class="'+(SUBJ===x[0]?'on':'')+'" style="padding:5px 12px"><span class="subi" style="background:linear-gradient(135deg,'+g[0]+','+g[1]+');width:22px;height:22px;border-radius:7px;font-size:11px;display:inline-flex;align-items:center;justify-content:center;color:#fff;margin-inline-end:5px">'+g[2]+'</span>'+eh(x[1])+'</button>'}).join(''):''}}
+  $('#rTab').innerHTML=subTabs().map(t=>t[0]==='ppnew'?'<button type="button" data-v="ppnew" class="ppn'+(RV==='ppnew'?' on':'')+'">＋ ورقة</button>':/^pp:/.test(t[0])?'<button type="button" data-v="'+eh(t[0])+'" class="ppt'+(RV===t[0]?' on':'')+'">'+eh(t[1])+'</button>':'<button type="button" data-v="'+t[0]+'" class="'+(RV===t[0]?'on':'')+'">'+tabIco(t[0])+t[1].replace(/^[^\u0600-\u06FF0-9]+/,'')+'</button>').join('');
+  const mp={ppnew:vPPNew,names:vNames,att:vAtt,gr:vGr,mon:vMon,sum:vSum,weak:vWeak,r26:vR26,prep:vPrep,cov:vCov,covm:vCov};
+  const keep=$('#rBody').scrollTop;const _rv=RV;const _bad=subBad(r);if(_bad){$('#rBody').innerHTML=subRib()+'<div class="rn" style="padding:20px;text-align:center;font-weight:800;color:#b91c1c">مش هعرض بيانات '+eh(subName(SUBJ))+' لأن الأسماء اتغيّرت من غير ما الغياب والدرجات يتحركوا معاها ('+_bad+' خانة بعد آخر اسم). مفيش حاجة اتمسحت. استرجع من النسخة الاحتياطية أو كلّم الدعم.</div>';return}$('#rBody').innerHTML=subRib()+(['names','att','gr','mon','sum'].includes(RV)?gmBar(r):'')+(r.names.length||RV==='names'||RV==='weak'||RV==='r26'||RV==='prep'||RV==='cov'||RV==='covm'||RV==='ppnew'||/^pp:/.test(RV)?(/^pp:/.test(RV)?vPP(r,RV.slice(3)):mp[RV](r)):'<div class="rn" style="text-align:center;padding:24px">ضيف أسماء الطلاب الأول من تبويب «الأسماء».</div>');$('#rBody').scrollTop=keep;
   if(RV==='names'&&$('#rNames')&&ND[RC]!=null){$('#rNames').value=ND[RC];const m=$('#rMsg');if(m)m.textContent='فيه أسماء كنت كاتبها ومش محفوظة. دوس «حفظ الأسماء» عشان تتحفظ.'}}
 let RVH=[];
 function rOpen(c,v){if(window.__vxHide)window.__vxHide();RVH=[];RC=c;RV=v;RB=0;rShow(true);rRender();$('#rBody').scrollTop=0}
 
 /* ---- شاشة المواد الدراسية (v102) ---- */
-const SUB_G={is:['#0EA5E9','#0369A1','إس'],ch:['#A855F7','#7E22CE','مس'],mu:['#E11D48','#9F1239','مو'],ar:['#10B981','#047857','ع'],en:['#EF4444','#B91C1C','En'],ma:['#8B5CF6','#6D28D9','÷'],sc:['#06B6D4','#0E7490','Sc'],ss:['#F59E0B','#B45309','در'],te:['#3B82F6','#1D4ED8','Tk'],sk:['#EC4899','#BE185D','مه'],fa:['#F97316','#C2410C','فن'],pe:['#14B8A6','#0F766E','رض']};
-const SUB_ON={en:1,ma:1};
+const SUB_G={is:['#0EA5E9','#0369A1','إس'],ch:['#A855F7','#7E22CE','مس'],mu:['#E11D48','#9F1239','مو'],ar:['#10B981','#047857','ع'],en:['#EF4444','#B91C1C','En'],ma:['#8B5CF6','#6D28D9','÷'],sc:['#06B6D4','#0E7490','Sc'],ss:['#F59E0B','#B45309','در'],te:['#3B82F6','#1D4ED8','Tk'],sk:['#EC4899','#BE185D','مه'],fa:['#F97316','#C2410C','فن'],pe:['#14B8A6','#0F766E','رض'],cp:['#64748B','#334155','Pc']};
+const SUB_ON={};SUBS.forEach(x=>{SUB_ON[x[0]]=1});
 /* ---- مادة المدرس (v103): بتتحفظ على الجهاز نفسه (مش في النسخة الاحتياطية) ---- */
 const MS_KEY='ghs3_mysub';
 function msGet(){try{const o=JSON.parse(localStorage.getItem(MS_KEY)||'null');return o&&Array.isArray(o.s)?o:null}catch(e){return null}}
@@ -3052,8 +3068,8 @@ function subPick(change){return new Promise(res=>{
     if(k==='x'){d.close();res(null);return}
     if(k==='ok'){if(!sel.size)return;const o={s:SUBS.map(x=>x[0]).filter(i=>sel.has(i)),all:false};msSet(o);d.close();res(o);return}
     if(k==='pw'){pkTry();return}
-    if(sel.has(k))sel.delete(k);else if(sel.size>=MS_MAX&&!(typeof clIsOpen==='function'&&clIsOpen())){pend=k;draw();const m=d.querySelector('#pkMsg');if(m){m.innerHTML='<input type="password" id="pkPw" inputmode="numeric" autocomplete="off" placeholder="كلمة السر" style="width:140px;text-align:center;padding:8px;border-radius:10px;border:1.5px solid #CBD5E1;font:inherit"> <button type="button" class="btn alt" data-pk="pw">تأكيد</button>';const i=d.querySelector('#pkPw');if(i){i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();pkTry()}};try{i.focus()}catch(e){}}if(typeof clBio==='function')clBio(()=>{clGrant();if(pend){sel.add(pend);pend=null}draw()})}return}else sel.add(k);draw()};
-  const pkTry=()=>{const i=d.querySelector('#pkPw');if(!i)return;const ok=clPwOk(i.value);i.value='';if(ok){clGrant();if(pend){sel.add(pend);pend=null}draw()}else{const m=d.querySelector('#pkMsg');if(m){const b=m.innerHTML;m.insertAdjacentHTML('beforeend','<div style="color:#B91C1C;font-weight:800">كلمة السر غلط</div>')}}};
+    if(sel.has(k))sel.delete(k);else if(sel.size>=MS_MAX&&!(typeof clIsOpen==='function'&&clIsOpen())){pend=k;draw();const m=d.querySelector('#pkMsg');if(m){m.innerHTML='<input type="password" id="pkPw" inputmode="numeric" autocomplete="off" placeholder="كلمة السر" style="width:140px;text-align:center;padding:8px;border-radius:10px;border:1.5px solid #CBD5E1;font:inherit"> <button type="button" class="btn alt" data-pk="pw">تأكيد</button>';const i=d.querySelector('#pkPw');if(i){i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();pkTry()}};try{i.focus()}catch(e){}}}return}else sel.add(k);draw()};
+  const pkTry=async()=>{const i=d.querySelector('#pkPw');if(!i)return;const ok=await clPwOk(i.value);i.value='';if(ok){clGrant();if(pend){sel.add(pend);pend=null}draw()}else{const m=d.querySelector('#pkMsg');if(m){const b=m.innerHTML;m.insertAdjacentHTML('beforeend','<div style="color:#B91C1C;font-weight:800">كلمة السر غلط</div>')}}};
   d.oncancel=e=>{e.preventDefault();if(change){d.close();res(null)}};
   if(isNew)document.body.appendChild(d);d.showModal()})}
 let _pkBusy=false;
@@ -3071,13 +3087,13 @@ function subEnter(id){
   SUBJ=id;const h=$('#cHT');if(h)h.textContent='📘 '+subName(id);
   cOpen();if(first)toast('<b>اتعملت نسخة احتياطية</b><br>قبل ما تفتح '+subName(id)+' لأول مرة.')}
 function subLeave(){SUBJ=null;const h=$('#cHT');if(h)h.textContent='📚 فصولي'}
-function subRib(){return SUBJ?'<div class="subrb">📘 <b>'+eh(subName(SUBJ))+'</b>: الغياب والدرجات والضعاف هنا لوحدهم. الفصول والأسماء والغلاف والمحضر و٢٦ قرائية والدروس والواجب مشتركة مع باقي المواد.</div>':''}
+function subRib(){return ''&&SUBJ?'<div class="subrb">📘 <b>'+eh(subName(SUBJ))+'</b>: الغياب والدرجات والضعاف هنا لوحدهم. الفصول والأسماء والغلاف والمحضر و٢٦ قرائية والدروس والواجب مشتركة مع باقي المواد.</div>':''}
 /* لو بيانات المادة فيها صفوف بعد آخر اسم يبقى الأسماء اتغيرت من غير ما البيانات تتحرك: ما نعرضش عشان ما نغلطش */
 function subBad(r){if(!SUBJ)return 0;const w=RUW(r),n=(w.names||[]).length;let bad=0;SUB_IDX.forEach(k=>{const o=w[SUBJ+'$'+k]||{};Object.keys(o).forEach(q=>{if(+q.split('|')[0]>=n){const v=o[q];if(Array.isArray(v)?v.some(x=>x!=null&&x!==''):(v!=null&&v!==''))bad++}})});return bad}
 /* ---- أحداث ---- */
 function bind(){
   document.body.insertAdjacentHTML('beforeend','<div id="printArea"></div>');
-  $('#cChips').insertAdjacentHTML('afterend','<div id="rWrap" hidden><span id="rT" hidden></span><div class="rtab" id="rTab"></div><div class="dlg-body" id="rBody"></div></div>');
+  $('#cChips').insertAdjacentHTML('afterend','<div id="rWrap" hidden><span id="rT" hidden></span><div class="rtab" id="rSub" hidden></div><div class="rtab" id="rTab"></div><div class="dlg-body" id="rBody"></div></div>');
   $('#cClose').addEventListener('click',()=>{RMODE=false});
   {const sb=$('#subBtn');if(sb)sb.addEventListener('click',()=>{const d=$('#dlgSub');subList();if(!d.open)d.showModal()});const sc=$('#subClose');if(sc)sc.onclick=()=>$('#dlgSub').close();
    const sg=$('#subBody');if(sg)sg.onclick=e=>{const t=e.target.closest('[data-sub]');if(t){const id=t.dataset.sub;if(SUB_ON[id])subEnter(id);else subSoon(id);return}if(e.target.closest('[data-subback]'))subList()};
@@ -3085,6 +3101,7 @@ function bind(){
    {const mb=$('#mySubBtn');if(mb)mb.onclick=async()=>{const o=await subPick(true);if(o){toast('<b>اتغيرت مادتك</b><br>بيانات المواد القديمة ما اتمسحتش.');try{subList()}catch(e){}}}}
    setInterval(subPickTick,1000);
    const cb=$('#clsBtn');if(cb)cb.addEventListener('click',subLeave,true)}
+  ppBind();$('#rSub').onclick=e=>{const b=e.target.closest('[data-sv]');if(!b)return;SUBJ=b.dataset.sv;const h=$('#cHT');if(h)h.textContent='📘 '+subName(SUBJ);RB=0;rRender()};
   $('#rBody').addEventListener('input',e=>{if(e.target.id==='rNames')ND[RC]=e.target.value});
   $('#rTab').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(window.__vxHide)window.__vxHide();if(b.dataset.v==='home'){RVH=[];rShow(false);cRender();return}if(RV!==b.dataset.v){RVH.push(RV);if(RVH.length>30)RVH.shift()}RV=b.dataset.v;RB=0;rRender()};
   $('#rBody').onclick=async e=>{const r=R(RC),t=e.target,b=t.closest('button[data-a]'),ab=t.closest('.ab');
@@ -3144,7 +3161,7 @@ function bind(){
     if(t.dataset.q!==undefined){r.r26[+t.dataset.q][t.dataset.f]=t.value;save()}};
   /* عمود اليمين: زر في فصولي */
   const c0=cRender0;cRender0=function(){c0();if(RMODE&&CC){RC=CC;rShow(true);rRender();return}if(!CC)return;const box=$('#cBody');if(CC!==CCL){CCL=CC;CCO=false}box.classList.toggle('cclosed',!CCO);
-    if(SUBJ)box.insertAdjacentHTML('afterbegin',subRib());box.insertAdjacentHTML('afterbegin','<div class="rbtns"><button type="button" data-rv="att" style="background:linear-gradient(135deg,#E11D48,#BE123C)">🗓 الغياب</button><button type="button" data-rv="gr" style="background:linear-gradient(135deg,#2563EB,#1D4ED8)">📊 سجل الدرجات</button><button type="button" data-rv="weak" style="background:linear-gradient(135deg,#F59E0B,#D97706)">📌 سجل الضعاف</button><button type="button" data-rv="r26" style="background:linear-gradient(135deg,#0D9488,#0F766E)">📖 سجل 26 قرائية</button><button type="button" data-rv="names" style="grid-column:1/3;background:linear-gradient(135deg,#7C3AED,#6D28D9)">👥 أسماء الطلاب ('+R(CC).names.length+')</button><button type="button" id="ccBtn" data-cc="1" style="grid-column:1/3;background:linear-gradient(135deg,#2563EB,#1D4ED8)">📖 حصة وواجب وتقييم '+(CCO?'▲':'▼')+'</button></div>')};
+    if(SUBJ)box.insertAdjacentHTML('afterbegin',subRib());box.insertAdjacentHTML('afterbegin','<div class="rbtns"><button type="button" data-rv="att" style="background:linear-gradient(135deg,#E11D48,#BE123C)">🗓 الغياب</button><button type="button" data-rv="gr" style="background:linear-gradient(135deg,#2563EB,#1D4ED8)">📊 سجل الدرجات</button>'+(SUBJ&&SUBJ!=='en'&&SUBJ!=='ma'?'<button type="button" data-rv="ppnew" style="grid-column:1/3;background:linear-gradient(135deg,#7C3AED,#6D28D9)">＋ ورقة</button>'+ppList().map(p=>'<button type="button" data-rv="pp:'+eh(p.id)+'" style="background:linear-gradient(135deg,#0D9488,#0F766E)">📄 '+eh(p.nm||'ورقة')+'</button>').join(''):(SUBJ?'<button type="button" data-rv="ppnew" style="grid-column:1/3;background:linear-gradient(135deg,#7C3AED,#6D28D9)">＋ ورقة</button>'+ppList().map(p=>'<button type="button" data-rv="pp:'+eh(p.id)+'" style="background:linear-gradient(135deg,#0D9488,#0F766E)">📄 '+eh(p.nm||'ورقة')+'</button>').join(''):'')+'<button type="button" data-rv="weak" style="background:linear-gradient(135deg,#F59E0B,#D97706)">📌 سجل الضعاف</button><button type="button" data-rv="r26" style="background:linear-gradient(135deg,#0D9488,#0F766E)">📖 سجل 26 قرائية</button>')+'<button type="button" data-rv="names" style="grid-column:1/3;background:linear-gradient(135deg,#7C3AED,#6D28D9)">👥 أسماء الطلاب ('+R(CC).names.length+')</button><button type="button" id="ccBtn" data-cc="1" style="grid-column:1/3;background:linear-gradient(135deg,#2563EB,#1D4ED8)">📖 حصة وواجب وتقييم '+(CCO?'▲':'▼')+'</button></div>')};
   document.addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(b&&b.closest('#cBody'))rOpen(CC,b.dataset.rv)});
 }
 window.__tick=()=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r()}};try{requestAnimationFrame(f)}catch(e){}setTimeout(f,60)});
@@ -3262,6 +3279,7 @@ function buildPrint(v,r,t,only){t=t||RT||1;
   let h='';
   if(v==='mon')h=monSheet(r,false,t);
   else if(v==='att'||v==='gr'||v==='sum'||v==='mon'){const kind=v==='att'?'att':'gr',B=SUBJ==='ma'?mBlocks(r,t,kind):blockCals(r,t);if(only!=null){const i=Math.min(Math.max(0,only),B.length-1);h=sheet(kind,B[i],false,i===B.length-1,t)}else{B.forEach((bl,i)=>{h+=sheet(kind,bl,false,i===B.length-1,t)});if(kind==='gr'&&SUBJ!=='ma')h+=monSheet(r,false,t)}}
+  else if(/^pp:/.test(v)){const p=ppGet(v.slice(3));h=p?ppPages(r,p,false):''}
   else if(v==='weak')h=rpWeak(r,false);
   else if(v==='prep')h=rpPrep();
   else if(v==='cov')h=cvPage(r,t);
@@ -3269,9 +3287,9 @@ function buildPrint(v,r,t,only){t=t||RT||1;
   else h=rpQPages(r,false);
   if(only==null&&(v==='att'||v==='gr'||v==='sum'||v==='mon')){const X=cvExtraPages(r,t);h=X.head+h+X.tail}
   return h}
-function doPrint(v,t,only){const r=R(RC);if((v==='att'||v==='gr'||v==='sum'||v==='mon')&&!r.start){gAlert('اختار تاريخ بداية أول أسبوع الأول.');return}if(v!=='att'&&v!=='gr'&&v!=='sum'&&v!=='mon'){if(v!=='weak'&&v!=='r26'&&v!=='prep'&&v!=='cov'&&v!=='covm'){gAlert('اختار الغياب أو الدرجات أو الضعاف أو 26 قرائية للطباعة.');return}}
+function doPrint(v,t,only){const r=R(RC);if((v==='att'||v==='gr'||v==='sum'||v==='mon')&&!r.start){gAlert('اختار تاريخ بداية أول أسبوع الأول.');return}if(v!=='att'&&v!=='gr'&&v!=='sum'&&v!=='mon'){if(v!=='weak'&&v!=='r26'&&v!=='prep'&&v!=='cov'&&v!=='covm'&&!/^pp:/.test(v)){gAlert('اختار الغياب أو الدرجات أو الضعاف أو 26 قرائية للطباعة.');return}}
   const h=buildPrint(v,r,t,only);
-  $('#printArea').innerHTML=h;document.body.classList.add('rprint');document.body.classList.toggle('rland',v==='r26');
+  $('#printArea').innerHTML=h;document.body.classList.add('rprint');document.body.classList.toggle('rland',v==='r26'||(/^pp:/.test(v)&&/ ql /.test(h)));
   const done=()=>{document.body.classList.remove('rprint');window.removeEventListener('afterprint',done)};
   if(window.AndroidSave&&AndroidSave.printDoc){window.__printDone=()=>{document.body.classList.remove('rprint');window.__printDone=null};setTimeout(()=>{try{AndroidSave.printDoc('سجلات-فصل-'+String(RC).replace(/[\/\\]/g,'-'))}catch(e){window.__printDone&&window.__printDone()}},300);return}
   window.addEventListener('afterprint',done);setTimeout(()=>window.print(),150)}
@@ -3307,7 +3325,7 @@ async function exportPdf(v,t,only){t=t||RT||1;const r=R(RC),m=document.getElemen
   const say=t=>{const el=document.getElementById('rPdfMsg');if(el)el.textContent=t};
   try{say('بجهّز ملف PDF... (ممكن ياخد نص دقيقة)');const html=buildPrint(v,r,t,only),tmp=document.createElement('div');tmp.innerHTML=html;const pages=[...tmp.querySelectorAll('.pg')];
     const f0=await pdfFont(),font=(f0||'')+CAIRO_E+MATH_E,css=pdfCss(),P=[];for(let i=0;i<pages.length;i++){say('بجهّز صفحة '+(i+1)+' من '+pages.length+'...');const pl=(pages[i].classList.contains('l')||pages[i].classList.contains('ql')||pages[i].classList.contains('ml')),pp=await pdfPage(pages[i].outerHTML,pl,css,font);if(pl&&(v==='gr'||v==='sum'||v==='mon'))pp.rot=1;P.push(pp);await new Promise(r=>setTimeout(r,20))}
-    const blob=pdfBuild(P),nm=({att:'غياب',gr:'درجات',sum:'درجات',mon:'متوسطات-الشهور',weak:'ضعاف',r26:'26-قرائية',prep:'الاعداد-اليومي',cov:'غلاف',covm:'محضر'}[v]||'سجل')+((v==='att'||v==='gr'||v==='sum'||v==='mon')?'-الترم-'+TNAME[t]:'')+(only!=null?'-صفحة-'+(only+1):'')+'-فصل-'+String(RC).replace(/[\/\\]/g,'-')+(SUBJ?'-'+subName(SUBJ).replace(/\s+/g,'-'):'')+'.pdf';
+    const blob=pdfBuild(P),nm=(/^pp:/.test(v)?(ppGet(v.slice(3))||{}).nm||'ورقة':{att:'غياب',gr:'درجات',sum:'درجات',mon:'متوسطات-الشهور',weak:'ضعاف',r26:'26-قرائية',prep:'الاعداد-اليومي',cov:'غلاف',covm:'محضر'}[v]||'سجل')+((v==='att'||v==='gr'||v==='sum'||v==='mon')?'-الترم-'+TNAME[t]:'')+(only!=null?'-صفحة-'+(only+1):'')+'-فصل-'+String(RC).replace(/[\/\\]/g,'-')+(SUBJ?'-'+subName(SUBJ).replace(/\s+/g,'-'):'')+'.pdf';
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
     say('اتحفظ ملف PDF: '+nm+' ('+pages.length+' صفحة'+(f0?'':'، من غير خط Cairo لأن النت مش متاح') +'). دوّر عليه في التنزيلات (Downloads).');window.__lastPdf={blob:blob,nm:nm};pdfShareBtn()}
   catch(e){say('ما قدرتش أعمل PDF على الجهاز ده. استخدم زر الطباعة واختار «حفظ كـ PDF».')}}
@@ -3347,7 +3365,7 @@ window.__back=function(){try{
     last=n;arm();toast('اضغط رجوع تاني للخروج')});
 })();
 document.addEventListener('close',e=>{if(e.target&&e.target.id==='dlgC')NEDIT=false},true);
-window.__rec={NEDIT_get:()=>NEDIT,subEnter,subList,subBad,SUBJ_get:()=>SUBJ,rRender,recBack,exportPdf,buildPrint,xlsxRows,pickNames,R,rOpen,doPrint,wkInfo,wkDates,lastCal,blockCals};
+window.__rec={ppList,RV_set:v=>{RV=v},NEDIT_get:()=>NEDIT,subEnter,subList,subBad,SUBJ_get:()=>SUBJ,rRender,recBack,exportPdf,buildPrint,xlsxRows,pickNames,R,rOpen,doPrint,wkInfo,wkDates,lastCal,blockCals};
 /* ---- الشريط الجانبي: يفتح بالشعار والسحب من الحافة ---- */
 function rail(){
   const scrim=document.createElement('div');scrim.id='railScrim';document.body.appendChild(scrim);
@@ -3355,7 +3373,7 @@ function rail(){
   const dock=document.querySelector('.dock'),B=document.body;
   const dockFit=()=>{const dk=document.querySelector('.dock'),lg=document.querySelector('.hdr-logo');if(!dk||!lg||innerWidth>700)return;const t=Math.round(lg.getBoundingClientRect().bottom+8),h=(window.visualViewport?window.visualViewport.height:innerHeight);dk.style.setProperty('top',t+'px','important');dk.style.setProperty('max-height',Math.max(150,Math.floor(h-t-68))+'px','important')};
   const open=v=>{if(v)dockFit();B.classList.toggle('railopen',v);if(!v)B.classList.remove('secopen')};window.addEventListener('resize',()=>{if(B.classList.contains('railopen'))dockFit()});
-  document.querySelector('.hdr-logo').addEventListener('click',()=>{if(innerWidth<=700)open(!B.classList.contains('railopen'))});
+  document.querySelector('.hdr-logo').addEventListener('click',()=>{if(window.__logoLP){window.__logoLP=false;return}if(innerWidth<=700)open(!B.classList.contains('railopen'))});
   scrim.addEventListener('click',()=>open(false));
   scrim.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
   dock.addEventListener('click',e=>{const dk=e.target.closest('.dk');if(dk&&!e.target.closest('button')){const bt=dk.querySelector('button');if(bt){bt.click();setTimeout(()=>open(false),0);return}}if(e.target.closest('button'))setTimeout(()=>open(false),0)});
@@ -3380,7 +3398,7 @@ function rail(){
   document.addEventListener('close',e=>{const i=DS.indexOf(e.target);if(i>=0){DS.splice(i,1);rehost();B.classList.remove('railopen','secopen')}},true);
 }
 /* ---- تحديث البرنامج من جوه التطبيق (APK بس): تنزيل نسخة جديدة، فحص، تطبيق بموافقة، ورجوع للنسخة اللي قبلها ---- */
-const APP_VER=126;
+const APP_VER=129;
 const UPD=window.AndroidUpd||null;
 let updPend=null;
 function updInfo(){try{return JSON.parse(UPD.info())}catch(e){return{}}}
@@ -3495,6 +3513,53 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   document.getElementById('setBtn').addEventListener('click',()=>{wrap.querySelectorAll('.sgb').forEach(x=>{x.nextElementSibling.hidden=true;x.innerHTML=x.dataset.t+' ▼'})})})();
 /* v81: علامة zm لما الصفحة تتكبّر بالصباع، عشان الـCSS يسيب السحب يشتغل */
 (function(){const v=window.visualViewport;if(!v)return;const f=()=>{try{document.documentElement.classList.toggle('zm',v.scale>1.02)}catch(e){}};v.addEventListener('resize',f);v.addEventListener('scroll',f);f()})();
+
+/* ===== v128: ＋ ورقة: أوراق مخصصة لكل مادة (عدد غير محدود، عدد الأعمدة يحدده المدرس، حد أقصى 20) ===== */
+const PP_MAX=20;
+function ppList(all){const a=(S.pp&&SUBJ&&S.pp[SUBJ])||[];return all?a:a.filter(p=>!p.hid)}
+function ppGet(id){return ppList(true).find(p=>p.id===id)}
+function ppCols(p){const n=Math.min(PP_MAX,Math.max(1,p.n||1)),c=(p.cols=p.cols||[]);while(c.length<n)c.push('');return c.slice(0,n)}
+function ppData(r,id){const w=RUW(r);w.ppd=w.ppd||{};return(w.ppd[SUBJ+'$'+id]=w.ppd[SUBJ+'$'+id]||{})}
+function ppPages(r,p,edit){
+  const cols=ppCols(p),n=cols.length,land=n>6,W=land?1098:770,H=land?770:1098,per=land?15:25,I=S.info||{},dots='..............................';
+  const names=RUW(r).names||[],tot=Math.max(1,names.length),np=Math.ceil(tot/per),D=ppData(r,p.id);
+  const nameW=land?230:190,cw=Math.floor((W-80-34-nameW)/n),fs=Math.max(9,Math.min(14,Math.floor(cw/4.2)));
+  const hdrL=[I.gov,I.admin,I.school,'المعلم / '+(I.teacher&&String(I.teacher).trim()?I.teacher:dots)].map(v=>(v&&String(v).trim())?String(v).trim():dots);
+  const sn=SUBJ?subName(SUBJ):'';let out='';
+  for(let pg=0;pg<np;pg++){
+    let rows='';
+    for(let k=0;k<per;k++){const x=pg*per+k;if(x>=tot)break;
+      let tds='<td style="border:1px solid #333;text-align:center;font-size:12px">'+(x+1)+'</td><td style="border:1px solid #333;padding:0 6px;text-align:right;font-size:13px;white-space:nowrap;overflow:hidden">'+eh(names[x]||'')+'</td>';
+      for(let c=0;c<n;c++){const v=D[x+'|'+c]||'';tds+='<td style="border:1px solid #333;padding:0;text-align:center">'+(edit?'<input data-ppc="'+x+'|'+c+'" value="'+eh(v)+'" style="width:100%;height:100%;box-sizing:border-box;border:0;background:transparent;text-align:center;font:inherit;font-size:'+fs+'px;padding:0">':'<span style="font-size:'+fs+'px">'+eh(v)+'</span>')+'</td>'}
+      rows+='<tr style="height:'+(land?30:34)+'px">'+tds+'</tr>'}
+    const th=cols.map((l,c)=>'<th style="border:1px solid #333;background:#FDE68A;font-size:'+fs+'px;padding:2px;overflow:hidden">'+(edit?'<input data-ppl="'+c+'" value="'+eh(l)+'" placeholder="عمود '+(c+1)+'" style="width:100%;box-sizing:border-box;border:0;background:transparent;text-align:center;font:inherit;font-weight:800;font-size:'+fs+'px;padding:0">':eh(l))+'</th>').join('');
+    out+='<div class="pg rp'+(land?' ql l':'')+'" style="width:'+W+'px!important;height:'+H+'px!important">'+(land?'<div class="rpf2"></div><div class="rpf3"></div>':'<div class="rpf1"></div>')
+     +'<div style="position:absolute;top:'+(land?34:40)+'px;right:'+(land?50:46)+'px;left:'+(land?50:46)+'px;display:flex;justify-content:space-between;align-items:flex-start;direction:rtl">'
+     +'<div style="font-size:15px;font-weight:700;line-height:1.7;max-width:'+Math.floor(W*0.34)+'px">'+hdrL.map(eh).map(v=>'<div>'+v+'</div>').join('')+'</div>'
+     +'<div style="text-align:center;flex:1;padding:0 10px"><div style="font-size:24px;font-weight:900;color:#B91C1C">'+(edit?'<input id="ppTitle" value="'+eh(p.nm||'')+'" placeholder="اسم الورقة" style="width:100%;box-sizing:border-box;border:0;border-bottom:1px dashed #999;background:transparent;text-align:center;font:inherit;color:inherit">':eh(p.nm||''))+'</div><div style="font-size:15px;font-weight:700;margin-top:6px">'+eh(sn)+' - فصل '+eh(String(RC||''))+'</div></div>'
+     +'<div style="width:90px;text-align:left"><img src="'+(S.recLogo||DEFLOGO)+'" alt="" style="width:86px;height:86px;object-fit:contain"></div></div>'
+     +'<table style="position:absolute;top:'+(land?190:210)+'px;right:'+(land?40:36)+'px;width:'+(W-(land?80:72))+'px;border-collapse:collapse;table-layout:fixed;direction:rtl"><colgroup><col style="width:34px"><col style="width:'+nameW+'px">'+cols.map(()=>'<col>').join('')+'</colgroup><tr style="height:'+(land?38:42)+'px"><th style="border:1px solid #333;background:#FDE68A;font-size:13px">م</th><th style="border:1px solid #333;background:#FDE68A;font-size:13px">الاســـم</th>'+th+'</tr>'+rows+'</table>'
+     +'<div style="position:absolute;bottom:'+(land?30:44)+'px;right:60px;left:60px;display:flex;justify-content:space-between;font-size:14px;font-weight:700"><span>معلم الفصل</span><span>يعتمد، مدير المدرسة</span></div></div>'}
+  return out}
+function vPP(r,id){const p=ppGet(id);if(!p)return vPPNew(r);const land=ppCols(p).length>6;
+  const ctl='<label class="rn" style="margin:0;display:inline-flex;gap:6px;align-items:center">عدد الأعمدة <input type="number" id="ppCols" min="1" max="'+PP_MAX+'" value="'+ppCols(p).length+'" style="width:64px;text-align:center"></label><button class="btn ghost" data-pp="hide">إخفاء الورقة</button>';
+  return rpView(ppPages(r,p,true),land?1098:770,ctl+rpBtn(''))}
+function vPPNew(r){const hid=ppList(true).filter(p=>p.hid);
+  return '<div class="rrow" style="flex-direction:column;align-items:stretch;gap:10px;padding:8px 4px"><div style="font-weight:800;font-size:17px;text-align:center">＋ ورقة جديدة لـ '+eh(subName(SUBJ))+'</div>'
+   +'<label class="rn" style="margin:0">اسم الورقة <input id="ppNm" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1.5px solid #CBD5E1;font:inherit"></label>'
+   +'<label class="rn" style="margin:0">عدد الأعمدة (النقط) من 1 إلى '+PP_MAX+' <input type="number" id="ppN" min="1" max="'+PP_MAX+'" value="5" style="width:80px;text-align:center;padding:8px;border-radius:10px;border:1.5px solid #CBD5E1;font:inherit"></label>'
+   +'<button class="btn" data-pp="create" style="flex:0 0 auto;height:48px">إنشاء الورقة</button>'
+   +(hid.length?'<div class="rn" style="margin-top:8px">أوراق مخفية (مش ممسوحة):</div>'+hid.map(p=>'<button class="btn ghost" data-pp="show" data-id="'+eh(p.id)+'">إظهار: '+eh(p.nm||'ورقة')+'</button>').join(''):'')+'</div>'}
+function ppBind(){const B=$('#rBody');if(!B)return;
+  B.addEventListener('click',e=>{const b=e.target.closest('[data-pp]');if(!b)return;const a=b.dataset.pp;
+    if(a==='create'){const nm=($('#ppNm').value||'').trim(),n=Math.min(PP_MAX,Math.max(1,Math.round(+$('#ppN').value)||5));S.pp=S.pp||{};const L=(S.pp[SUBJ]=S.pp[SUBJ]||[]);const id='p'+Date.now().toString(36)+L.length;L.push({id:id,nm:nm||('ورقة '+(L.length+1)),n:n,cols:[]});save();RV='pp:'+id;rRender();return}
+    if(a==='hide'){const p=ppGet(RV.slice(3));if(p){p.hid=1;save();RV='ppnew';rRender()}return}
+    if(a==='show'){const p=ppGet(b.dataset.id);if(p){p.hid=0;save();RV='pp:'+p.id;rRender()}return}},true);
+  B.addEventListener('change',e=>{const t=e.target;if(!/^pp:/.test(RV))return;const p=ppGet(RV.slice(3));if(!p)return;const r=R(RC);
+    if(t.dataset.ppc!==undefined){const D=ppData(r,p.id);if(t.value==='')delete D[t.dataset.ppc];else D[t.dataset.ppc]=t.value;save();return}
+    if(t.dataset.ppl!==undefined){ppCols(p);p.cols[+t.dataset.ppl]=t.value;save();return}
+    if(t.id==='ppTitle'){p.nm=t.value;save();const bt=$('#rTab [data-v="'+RV+'"]');if(bt)bt.textContent=t.value||'ورقة';return}
+    if(t.id==='ppCols'){const n=Math.min(PP_MAX,Math.max(1,Math.round(+t.value)||p.n||1));p.n=n;save();rRender()}})}
 /* ---- قراءة الأسماء من صورة: قص صف صف + نموذج عربي على الجهاز (ONNX) + تصحيح بقاموس أسماء ---- */
 const N2_CH=["blank", "!", "\"", "#", "$", "%", "&", "'", "(", ")", "*", "+", ",", "-", ".", "/", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ":", ";", "<", "=", ">", "?", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "[", "]", "_", "`", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "©", "‥", "{", "}", "\\", "|", "@", "^", "~", "÷", "∕", "∙", "⋅", "·", "±", "∓", "∩", "∪", "□", "←", "↔", "⇒", "⇐", "⇔", "∀", "∃", "∄", "∴", "∵", "∝", "∞", "⊥", "∟", "∠", "∡", "∢", "′", "″", "∥", "⊾", "⊿", "∂", "∫", "∬", "∭", "∮", "∯", "∰", "∑", "∏", "√", "∛", "∜", "∱", "∲", "∳", "∶", "∷", "∼", "®", "℉", "Ω", "℧", "Å", "⌀", "ℏ", "⅀", "⍺", "⍵", "¢", "€", "£", "¥", "₿", "Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ", "Ⅴ", "Ⅵ", "Ⅶ", "Ⅷ", "Ⅸ", "Ⅹ", "Ⅺ", "Ⅻ", "ⅰ", "ⅱ", "ⅲ", "ⅳ", "ⅴ", "ⅵ", "ⅶ", "ⅷ", "ⅸ", "ⅹ", "ⅺ", "ⅻ", "➀", "➁", "➂", "➃", "➄", "➅", "➆", "➇", "➈", "➉", "➊", "➋", "➌", "➍", "➎", "➏", "➐", "➑", "➒", "➓", "❶", "❷", "❸", "❹", "❺", "❻", "❼", "❽", "❾", "❿", "①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "●", "▶", "𝑢", "︽", "–", "﹥", "𝜓", "•", "∋", "ƒ", "०", "⬆", "Ạ", "◀", "", "▫", "︾", "À", "Á", "Â", "Ã", "Ä", "Å", "Æ", "Ç", "È", "É", "Ê", "Ë", "Ì", "Í", "Î", "Ï", "Ð", "Ñ", "Ò", "Ó", "Ô", "Õ", "Ö", "Ø", "Ù", "Ú", "Û", "Ü", "Ý", "Þ", "à", "á", "â", "ã", "ä", "å", "æ", "ç", "è", "é", "ê", "ë", "ì", "í", "î", "ï", "ð", "ñ", "ò", "ó", "ô", "õ", "ö", "ø", "ù", "ú", "û", "ü", "ý", "þ", "ÿ", "¡", "¤", "¦", "§", "¨", "ª", "«", "¬", "¯", "°", "²", "³", "´", "µ", "¶", "¸", "¹", "º", "»", "¼", "½", "¾", "¿", "×", "‐", "‑", "‒", "—", "―", "‖", "‗", "‘", "’", "‚", "‛", "“", "”", "„", "‟", "†", "‡", "‣", "․", "…", "‧", "‰", "‴", "‵", "‶", "‷", "‸", "‹", "›", "※", "‼", "‽", "‾", "₤", "₡", "₹", "−", "∖", "∗", "≈", "≠", "≡", "≤", "≥", "⊂", "⊃", "↑", "→", "↓", "↕", "™", "Ω", "℮", "∆", "✓", "✗", "✘", "▪", "◼", "✔", "✕", "☑", "☒", "№", "₽", "₴", "Α", "α", "Β", "β", "Γ", "γ", "Δ", "δ", "Ε", "ε", "Ζ", "ζ", "Η", "η", "Θ", "θ", "Ι", "ι", "Κ", "κ", "Λ", "λ", "Μ", "μ", "Ν", "ν", "Ξ", "ξ", "Ο", "ο", "Π", "π", "Ρ", "ρ", "Σ", "σ", "ς", "Τ", "τ", "Υ", "υ", "Φ", "φ", "Χ", "χ", "Ψ", "ψ", "ω", "ـ", "،", "؍", "؎", "؏", "ؐ", "ؑ", "ؒ", "ؓ", "ؔ", "ؕ", "ؖ", "ؗ", "ؘ", "ؙ", "ؚ", "؛", "؞", "؟", "ء", "آ", "أ", "ؤ", "إ", "ئ", "ا", "ب", "ة", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "ر", "ز", "س", "ش", "ص", "ض", "ط", "ظ", "ع", "غ", "ف", "ق", "ك", "ل", "م", "ن", "ه", "و", "ى", "ي", "ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ", "ٓ", "ٔ", "ٕ", "ٖ", "ٗ", "ٚ", "ٛ", "ٜ", "ٝ", "ٞ", "ٟ", "ٰ", "ٱ", "ٲ", "ٳ", "ٴ", "ٵ", "ٶ", "ٷ", "ٸ", "ٹ", "ٺ", "ٻ", "ټ", "ٽ", "پ", "ٿ", "ڀ", "ځ", "ڂ", "ڃ", "ڄ", "څ", "چ", "ڇ", "ڈ", "ډ", "ڊ", "ڋ", "ڌ", "ڍ", "ڎ", "ڏ", "ڐ", "ڑ", "ڒ", "ړ", "ڔ", "ڕ", "ږ", "ڗ", "ژ", "ڙ", "ښ", "ڛ", "ڜ", "ڝ", "ڞ", "ڟ", "ڠ", "ڡ", "ڢ", "ڣ", "ڤ", "ڥ", "ڦ", "ڧ", "ڨ", "ک", "ڪ", "ګ", "ڬ", "ڭ", "ڮ", "گ", "ڰ", "ڱ", "ڲ", "ڳ", "ڴ", "ڵ", "ڶ", "ڷ", "ڸ", "ڹ", "ں", "ڻ", "ڼ", "ڽ", "ھ", "ڿ", "ۀ", "ہ", "ۂ", "ۃ", "ۄ", "ۅ", "ۆ", "ۇ", "ۈ", "ۉ", "ۊ", "ۋ", "ی", "ۍ", "ێ", "ۏ", "ې", "ۑ", "ے", "ۓ", "۔", "ە", "ۖ", "ۗ", "ۘ", "ۙ", "ۚ", "ۛ", "ۜ", "۞", "ۡ", "ۢ", "ۣ", "ۤ", "ۥ", "ۦ", "ۧ", "ۨ", "۩", "ۭ", "ۮ", "ۯ", "ݐ", "ݑ", "ݒ", "ݓ", "ݔ", "ݕ", "ݖ", "ݗ", "ݘ", "ݙ", "ݚ", "ݛ", "ݜ", "ݝ", "ݞ", "ݟ", "ݠ", "ݡ", "ݢ", "ݣ", "ݤ", "ݥ", "ݦ", "ݧ", "ݨ", "ݩ", "ݪ", "ݫ", "ݬ", "ݭ", "ݮ", "ݯ", "ݰ", "ݱ", "ݲ", "ݳ", "ݴ", "ݵ", "ݶ", "ݷ", "ݸ", "ݹ", "ݺ", "ݻ", "ݼ", "ݽ", "ݾ", "ݿ", "٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩", "٪", "٫", "٬", "۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹", "ﭙ", "ﭚ", "ﭪ", "ﭭ", "ﭺ", "ﭽ", "ﷲ", "﷼", "٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩", "٪", "٫", "٬", "۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹", "ﭙ", "ﭚ", "ﭪ", "ﭭ", "ﭺ", "ﭽ", "ﷲ", "﷼", " "];
 const N2_WORDS=["أمنية", "ابتسام", "ابراهيم", "ابن", "ابنه", "ابو", "ابوالعلا", "ابوضيف", "احمد", "ادم", "ادهم", "اروى", "اسامه", "اسر", "اسراء", "اسلام", "اسماء", "اسماعيل", "اسيا", "اسيل", "اشرف", "الابصيري", "البنا", "التواب", "الجواد", "الجوهري", "الحداد", "الحكيم", "الحميد", "الدين", "الرحمن", "الرحيم", "السلام", "السيد", "الشاذلي", "الشوازني", "العال", "العزيز", "الغفار", "الفار", "الفتاح", "القادر", "الله", "المجيد", "المصري", "الملاح", "المنعم", "النبوي", "النبي", "النجار", "الوهاب", "امل", "امنيه", "امير", "اميرة", "اميره", "امين", "انس", "انور", "ايات", "اياد", "ايمان", "ايمن", "ايه", "ايهاب", "باسم", "بخيت", "بدر", "بدوي", "بسام", "بسمة", "بسمله", "بلال", "بن", "بيشوي", "تامر", "ثابت", "جابر", "جاد", "جمال", "جميله", "جنة", "جنه", "جنى", "جهاد", "جورج", "جورى", "حافظ", "حامد", "حبيبة", "حبيبه", "حداد", "حسن", "حسني", "حسين", "حلا", "حماد", "حمدان", "حمدي", "حمزة", "حمزه", "حنين", "حور", "خالد", "خديجة", "خديجه", "خلود", "خليل", "دعاء", "دنيا", "ديما", "رأفت", "رائد", "راضي", "رامي", "رانيا", "رجب", "رحمة", "رحمه", "رضا", "رفاعي", "رقية", "رقيه", "رمضان", "رنا", "رنيم", "رهف", "روان", "روجي", "رودينا", "ريم", "ريماس", "ريناد", "رينال", "زكريا", "زهراء", "زهير", "زياد", "زين", "زينب", "سارة", "ساره", "سامح", "سامي", "سجدة", "سجده", "سجى", "سعد", "سعيد", "سلامه", "سلمان", "سلمى", "سلوى", "سليمان", "سما", "سمير", "سميرة", "سميه", "سيد", "سيف", "شادي", "شحات", "شروق", "شريف", "شعبان", "شمس", "شهاب", "شهد", "شوقي", "شيماء", "صابر", "صالح", "صبري", "صفاء", "صفيه", "صلاح", "طارق", "طه", "عائشة", "عائشه", "عادل", "عاطف", "عباس", "عبد", "عبدالحكيم", "عبدالحميد", "عبدالرحمن", "عبدالرحيم", "عبدالسلام", "عبدالعال", "عبدالعزيز", "عبدالغفار", "عبدالفتاح", "عبدالقادر", "عبدالله", "عبدالمجيد", "عبدالمنعم", "عثمان", "عصام", "عصمت", "عطية", "عطيه", "علاء", "علام", "علي", "عليا", "علياء", "عماد", "عمار", "عمر", "عمرو", "عوض", "غاده", "غانم", "غزل", "فؤاد", "فارس", "فاروق", "فاطمة", "فاطمه", "فتحي", "فراج", "فرج", "فرحة", "فرحه", "فرعل", "فريدة", "فريده", "فيروز", "قاسم", "كارما", "كارمن", "كامل", "كريم", "كمال", "كوثر", "لؤي", "لارا", "لجين", "لمار", "لمى", "ليلى", "لينا", "مؤمن", "ماجد", "ماريا", "مازن", "مالك", "ماهر", "مايا", "متولي", "مجاهد", "مجدي", "محروس", "محسن", "محمد", "محمود", "مختار", "مخلوف", "مدحت", "مراد", "مرسي", "مروان", "مروة", "مروه", "مريم", "مسعود", "مصباح", "مصطفى", "معاذ", "معتز", "معوض", "مكة", "مكه", "ملاك", "ملك", "ممدوح", "منار", "منصور", "منه", "منى", "مني", "مهند", "مودة", "موده", "مي", "ميار", "ميرنا", "مينا", "نادر", "نادين", "ناصر", "نبيل", "نجلاء", "ندى", "نرمين", "نسمة", "نسمه", "نصر", "نغم", "نهى", "نور", "نورهان", "نيرة", "هاجر", "هالة", "هاني", "هبة", "هبه", "هدى", "هدي", "هشام", "همام", "هنا", "هند", "هنده", "هيا", "هيثم", "وائل", "ورد", "وردة", "ورده", "وفاء", "ولاء", "وليد", "يارا", "ياسر", "ياسمين", "ياسين", "يحيى", "يسر", "يمنى", "يوسف", "يونس"];
@@ -4190,7 +4255,7 @@ async function clClick(e){const sg=e.target.closest('[data-clt]');if(sg){clTab=s
   if(a==='subAll'){msSet({s:SUBS.map(x=>x[0]),all:true});clRender();clMsg('كل المواد ظاهرة.');return}}
 
 /* ===== شاشة إضافة الفصول للمالك (قفل بكلمة سر ثابتة + 3 زراير) ===== */
-const CL_SALT='91322c9aed1e80e3',CL_HX='529cbe057172165d4696fb01f4167fe3b07a884d317e6c2d7ac6f6113f6cafb3',CL_IT=20000;
+const CL_PK='ghs3_dev_pk',CL_MINPW=8,CL_MINFILE=12;
 function clSha(m){const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
   const l=m.length,n=((l+9+63)>>6)<<6,p=new Uint8Array(n);p.set(m);p[l]=128;const dv=new DataView(p.buffer);dv.setUint32(n-4,(l*8)>>>0);dv.setUint32(n-8,Math.floor(l*8/4294967296));
   let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];const w=new Uint32Array(64),r=(x,k)=>(x>>>k)|(x<<(32-k));
@@ -4198,32 +4263,49 @@ function clSha(m){const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25
     let [a,b,c,d,e,f,g,h]=H;for(let i=0;i<64;i++){const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])>>>0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0}
     H=[H[0]+a,H[1]+b,H[2]+c,H[3]+d,H[4]+e,H[5]+f,H[6]+g,H[7]+h].map(x=>x>>>0)}
   const out=new Uint8Array(32),ov=new DataView(out.buffer);H.forEach((x,i)=>ov.setUint32(i*4,x));return out}
-function clPwOk(pw){const te=new TextEncoder(),sb=te.encode(CL_SALT);const cat=(a,b)=>{const o=new Uint8Array(a.length+b.length);o.set(a);o.set(b,a.length);return o};
-  let h=clSha(cat(sb,te.encode(String(pw))));for(let i=0;i<CL_IT;i++)h=clSha(cat(h,sb));
-  const hx=Array.from(h).map(x=>x.toString(16).padStart(2,'0')).join('');let d=0;for(let i=0;i<hx.length;i++)d|=hx.charCodeAt(i)^CL_HX.charCodeAt(i);return d===0&&hx.length===CL_HX.length}
+const clB64=u=>{let t='';for(let i=0;i<u.length;i++)t+=String.fromCharCode(u[i]);return btoa(t)};
+const clUnB64=t=>{const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+const clRnd=n=>{const u=new Uint8Array(n);crypto.getRandomValues(u);return u};
+const clCat=(a,b)=>{const o=new Uint8Array(a.length+b.length);o.set(a);o.set(b,a.length);return o};
+/* تجزئة كلمة السر: PBKDF2 من WebCrypto لو موجود، وإلا بديل SHA-256 بالجافاسكربت */
+async function clKdf(pw,salt,it){const te=new TextEncoder();
+  if(window.crypto&&crypto.subtle){const k=await crypto.subtle.importKey('raw',te.encode(String(pw)),'PBKDF2',false,['deriveBits']);return {m:'p',h:new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},k,256))}}
+  let h=clSha(clCat(salt,te.encode(String(pw))));for(let i=0;i<Math.min(it,20000);i++)h=clSha(clCat(h,salt));return {m:'s',h}}
+function clPkGet(){try{const o=JSON.parse(localStorage.getItem(CL_PK)||'null');return o&&o.s&&o.h?o:null}catch(e){return null}}
+function clPkSet(o){try{localStorage.setItem(CL_PK,JSON.stringify(o));return true}catch(e){return false}}
+const clHasCode=()=>!!clPkGet();
+/* قفل بعد المحاولات الغلط: بعد 5 غلطات 30 ثانية، وبيتضاعف مع كل غلطة لحد ساعة. محفوظ في الجهاز */
+function clLockLeft(){const o=clPkGet();return o&&o.u&&o.u>Date.now()?o.u-Date.now():0}
+function clLockTxt(){const l=clLockLeft();if(!l)return'';const m=Math.ceil(l/60000);return l<60000?'استنى '+Math.ceil(l/1000)+' ثانية':'استنى '+m+' دقيقة'}
+async function clSetCode(a,b){if(String(a).length<CL_MINPW)return'كلمة السر لازم '+CL_MINPW+' حروف أو أرقام على الأقل';if(a!==b)return'الكلمتين مش زي بعض';
+  try{const salt=clRnd(16),it=150000,k=await clKdf(a,salt,it);if(!clPkSet({s:clB64(salt),h:clB64(k.h),it,m:k.m,f:0,u:0}))return'ما قدرتش أحفظ';return''}catch(e){return'ما قدرتش أحفظ'}}
+async function clPwOk(pw){const o=clPkGet();if(!o||clLockLeft())return false;
+  let ok=false;try{const k=await clKdf(pw,clUnB64(o.s),o.it);if(k.m===o.m){const x=clB64(k.h),y=o.h;let d=x.length^y.length;for(let i=0;i<x.length;i++)d|=x.charCodeAt(i)^y.charCodeAt(i);ok=d===0}}catch(e){ok=false}
+  const o2=clPkGet()||o;if(ok){o2.f=0;o2.u=0}else{o2.f=(o2.f||0)+1;if(o2.f>=5)o2.u=Date.now()+Math.min(3600000,30000*Math.pow(2,o2.f-5))}clPkSet(o2);return ok}
 const CL_OK='ghs3_cl_ok';try{localStorage.removeItem(CL_OK)}catch(e){}
 let clAllSubj=false,clPick=false;
 function clIsOpen(){return clAuthed}
 function clGrant(){clAuthed=true}
 window.__devOn=()=>clAuthed;window.__devAllSubj=()=>clAuthed&&clAllSubj;
-function clRelock(){if(!clAuthed)return;clAuthed=false;clAllSubj=false;const d=document.getElementById('dlgCL');if(d&&d.open){clMode='lock';clPwErr=false;clDelC=null;clMsgT='';clWarn='';try{clRender()}catch(e){}}try{if(typeof SUBJ!=='undefined'&&SUBJ&&!subAllowed(SUBJ))subLeave()}catch(e){}try{cRender()}catch(e){}try{subList()}catch(e){}}
+function clEntry(on){try{const b=document.getElementById('clAddBtn');if(b&&b.parentElement)b.parentElement.style.display=on?'':'none'}catch(e){}}
+function clRelock(){clEntry(false);clEP1='';clEP2='';clExpC=null;if(!clAuthed)return;clAuthed=false;clAllSubj=false;const d=document.getElementById('dlgCL');if(d&&d.open){clMode='lock';clPwErr=false;clDelC=null;clMsgT='';clWarn='';try{clRender()}catch(e){}}try{if(typeof SUBJ!=='undefined'&&SUBJ&&!subAllowed(SUBJ))subLeave()}catch(e){}try{cRender()}catch(e){}try{subList()}catch(e){}}
 function clBack(){if(clPick)return;clRelock()}
 window.__bg=clBack;
-document.addEventListener('visibilitychange',()=>{if(document.hidden)clBack();else{const d=document.getElementById('dlgCL');if(clPick)setTimeout(()=>{clPick=false},2500);if(d&&d.open&&!clAuthed)clBio(()=>{if(d.open&&!clAuthed){clGrant();clMode='menu';clRender()}})}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clBack();else if(clPick)setTimeout(()=>{clPick=false},2500)});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#dlgCL input[type=file],#dlgCL label'))clPick=true},true);document.addEventListener('change',e=>{if(e.target&&e.target.type==='file')setTimeout(()=>{clPick=false},800)},true);document.addEventListener('cancel',e=>{if(e.target&&e.target.type==='file')clPick=false},true);
-function clBio(cb){if(!window.AndroidBio)return;window.__bioRes=ok=>{window.__bioRes=null;if(ok)cb()};try{AndroidBio.auth()}catch(e){window.__bioRes=null}}
-let clMode='lock',clAuthed=false,clPwErr=false,clChk=new Set(),clDelC=null,clWarn='';
+let clMode='lock',clSetErr='',clExpC=null,clEP1='',clEP2='',clExpMsg='',clAuthed=false,clPwErr=false,clChk=new Set(),clDelC=null,clWarn='';
 function clOpen(){let d=document.getElementById('dlgCL');
   if(!d){d=document.createElement('dialog');d.id='dlgCL';d.className='full-dlg';
     d.innerHTML='<div class="cH"><span>🛠 وضع المطور</span><button type="button" id="clX" aria-label="إغلاق">✕</button></div><div class="dlg-body" id="clBody"></div>';
     document.body.appendChild(d);
     d.addEventListener('click',clClick2);d.addEventListener('change',clChange2);
-    d.addEventListener('input',e=>{if(e.target.id==='clQ'){clQ=e.target.value;clRender(true)}});
-    d.addEventListener('keydown',e=>{if(e.target.id==='clPw'&&e.key==='Enter'){e.preventDefault();clUnlock()}});
+    d.addEventListener('input',e=>{if(e.target.id==='clQ'){clQ=e.target.value;clRender(true)}if(e.target.id==='clEp1')clEP1=e.target.value;if(e.target.id==='clEp2')clEP2=e.target.value});
+    d.addEventListener('keydown',e=>{if(e.target.id==='clPw'&&e.key==='Enter'){e.preventDefault();clUnlock()}if((e.target.id==='clPw1'||e.target.id==='clPw2')&&e.key==='Enter'){e.preventDefault();clSetup()}});
     d.addEventListener('cancel',e=>{if(clAuthed&&clMode!=='menu'&&clMode!=='lock'){e.preventDefault();if(clDelC){clDelC=null}else{clMode='menu'}clMsgT='';clWarn='';clRender()}});
-    d.addEventListener('close',()=>{clMode=clAuthed?'menu':'lock';clPwErr=false;clDelC=null;clChk=new Set();clQ='';clMsgT='';clWarn=''})}
-  clMode=clAuthed?'menu':'lock';clPwErr=false;clDelC=null;clMsgT='';clWarn='';clQ='';clRender();if(!d.open)d.showModal();if(!clAuthed)clBio(()=>{if(d.open&&!clAuthed){clGrant();clMode='menu';clRender()}})}
-function clUnlock(){const i=document.getElementById('clPw');if(!i)return;const ok=clPwOk(i.value);i.value='';if(ok){clGrant();clMode='menu';clPwErr=false}else clPwErr=true;clRender()}
+    d.addEventListener('close',()=>{clMode=clAuthed?'menu':(clHasCode()?'lock':'setup');clSetErr='';clPwErr=false;clDelC=null;clChk=new Set();clQ='';clMsgT='';clWarn=''})}
+  clMode=clAuthed?'menu':(clHasCode()?'lock':'setup');clPwErr=false;clSetErr='';clDelC=null;clMsgT='';clWarn='';clQ='';clRender();if(!d.open)d.showModal()}
+async function clUnlock(){const i=document.getElementById('clPw');if(!i)return;const v=i.value;i.value='';const ok=await clPwOk(v);if(ok){clGrant();clMode='menu';clPwErr=false}else clPwErr=true;clRender()}
+async function clSetup(){const a=document.getElementById('clPw1'),b=document.getElementById('clPw2');if(!a||!b)return;const x=a.value,y=b.value;a.value='';b.value='';const e=await clSetCode(x,y);if(e){clSetErr=e;clRender();return}clSetErr='';clGrant();clMode='menu';clRender()}
 function clRender(keepFocus){const b=document.getElementById('clBody');if(!b)return;const sh=b.scrollTop;
   const bg='display:block;box-sizing:border-box;width:100%;border-radius:14px;padding:20px;font-size:18px;font-weight:900;text-align:center;cursor:pointer;margin-top:12px;border:0;color:#fff;';
   const G=bg+'background:#0F766E',R=bg+'background:#DC2626',O=bg+'background:var(--glass-soft);color:#0F766E;border:2px solid #0F766E;padding:16px';
@@ -4233,10 +4315,14 @@ function clRender(keepFocus){const b=document.getElementById('clBody');if(!b)ret
   const row=(a,r)=>'<div style="display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:12px;background:var(--glass-soft);border:1px solid var(--line);margin-top:6px;font-size:16px;font-weight:800"><span dir="ltr">'+clE(a)+'</span>'+r+'</div>';
   const src=clSrc(),tt=clTT(),ks=Object.keys(src).sort((x,y)=>x.localeCompare(y,undefined,{numeric:true}));
   let h='';
-  if(clMode==='lock'){
-    h='<div style="margin-top:50px;padding:16px;border-radius:16px;background:var(--glass-soft);border:1px solid var(--line);text-align:center"><b style="font-size:17px">كلمة السر</b><input type="password" id="clPw" autocomplete="off" style="width:100%;box-sizing:border-box;margin-top:10px;padding:14px;font-size:20px;text-align:center;border-radius:12px;border:2px solid '+(clPwErr?'#DC2626':'#CBD5E1')+'">'+(clPwErr?'<div style="color:#DC2626;font-weight:800;margin-top:8px">كلمة السر غلط</div>':'')+'<button type="button" data-cla="unlock" style="'+G+'">فتح</button></div>'}
+  const inp='width:100%;box-sizing:border-box;margin-top:10px;padding:14px;font-size:18px;text-align:center;border-radius:12px;border:2px solid #CBD5E1';
+  if(clMode==='setup'){
+    h='<div style="margin-top:40px;padding:16px;border-radius:16px;background:var(--glass-soft);border:1px solid var(--line);text-align:center"><b style="font-size:17px">حدّد كلمة سر المطور</b><div class="rn" style="margin-top:6px">أول مرة على الجهاز ده. اكتبها مرتين ('+CL_MINPW+' على الأقل). لو نسيتها مفيش استرجاع.</div><input type="password" id="clPw1" autocomplete="off" placeholder="كلمة السر" style="'+inp+'"><input type="password" id="clPw2" autocomplete="off" placeholder="اكتبها تاني" style="'+inp+'">'+(clSetErr?'<div style="color:#DC2626;font-weight:800;margin-top:8px">'+clE(clSetErr)+'</div>':'')+'<button type="button" data-cla="setup" style="'+G+'">حفظ وفتح</button></div>'}
+  else if(clMode==='lock'){
+    const lk=clLockTxt();
+    h='<div style="margin-top:50px;padding:16px;border-radius:16px;background:var(--glass-soft);border:1px solid var(--line);text-align:center"><b style="font-size:17px">كلمة السر</b><input type="password" id="clPw" autocomplete="off" style="'+inp+';border-color:'+(clPwErr?'#DC2626':'#CBD5E1')+'">'+(lk?'<div style="color:#DC2626;font-weight:800;margin-top:8px">محاولات غلط كتير. '+lk+'</div>':(clPwErr?'<div style="color:#DC2626;font-weight:800;margin-top:8px">كلمة السر غلط</div>':''))+'<button type="button" data-cla="unlock" style="'+G+'">فتح</button></div>'}
   else if(clMode==='menu'){
-    h='<div style="margin-top:18px"><button type="button" data-cla="m1" style="'+G+'">فصل واحد</button><button type="button" data-cla="mN" style="'+G+'">عدة فصول / المدرسة كلها</button><button type="button" data-cla="mD" style="'+R+'">حذف</button><button type="button" data-cla="mSub" style="'+G+'">كل المواد'+(clAllSubj?' ✓':'')+'</button></div>'}
+    h='<div style="margin-top:18px"><button type="button" data-cla="m1" style="'+G+'">فصل واحد</button><button type="button" data-cla="mN" style="'+G+'">عدة فصول / المدرسة كلها</button><button type="button" data-cla="mD" style="'+R+'">حذف</button><button type="button" data-cla="mSub" style="'+G+'">كل المواد'+(clAllSubj?' ✓':'')+'</button></div>'+clExpHtml(G,inp)}
   else if(clMode==='one'){
     const q=clNorm(clQ),res=ks.filter(k=>!q||k.indexOf(q)>=0).slice(0,30);
     h=back+pick+(ks.length?'<input id="clQ" placeholder="🔍 رقم الفصل (مثال 8/2)" value="'+clE(clQ)+'" style="width:100%;box-sizing:border-box;margin-top:10px;padding:12px;font-size:15px">'+res.map(k=>row(tt[k]||k,'<button type="button" data-cla="p1" data-c="'+clE(k)+'" style="background:none;border:0;color:#0F766E;font-weight:900;font-size:15px;cursor:pointer">اختار</button>')).join(''):'')}
@@ -4251,7 +4337,7 @@ function clRender(keepFocus){const b=document.getElementById('clBody');if(!b)ret
       :(cs.length?cs.map(c=>row(c,'<button type="button" data-cla="delAsk" data-c="'+clE(c)+'" style="background:none;border:0;color:#DC2626;font-weight:900;font-size:15px;cursor:pointer">حذف</button>')).join(''):'<p class="note">مفيش فصول فيها أسماء.</p>'))}
   b.innerHTML=h+(clWarn&&clMode!=='lock'&&clMode!=='menu'?'<div class="note" style="margin-top:8px;color:#B45309;font-weight:800">'+clE(clWarn)+'</div>':'')+(clAuthed&&clMode!=='lock'?msg:'');b.scrollTop=sh;
   if(keepFocus&&clMode==='one'){const el=document.getElementById('clQ');if(el){el.focus();const l=el.value.length;try{el.setSelectionRange(l,l)}catch(e){}}}
-  if(clMode==='lock'){const el=document.getElementById('clPw');if(el&&!keepFocus)try{el.focus()}catch(e){}}}
+  if(clMode==='lock'){const el=document.getElementById('clPw');if(el&&!keepFocus)try{el.focus()}catch(e){}}if(clMode==='setup'){const el=document.getElementById('clPw1');if(el&&!keepFocus)try{el.focus()}catch(e){}}}
 function clAddKeys(keys){clBusy=true;const U=clBegin(),src=clSrc(),tt=clTT();let n=0,ovr='';bkInt();
   keys.forEach(k=>{const L=src[k];if(!L)return;const nm=tt[k]||k;if(!tt[k]&&!clsNamesAll().includes(nm)){S.myCls=S.myCls||[];S.myCls.push(nm)}
     const i=(S.hid||[]).indexOf(nm);if(i>=0)S.hid.splice(i,1);U.items.push(clSnap(nm));const x=clPut(nm,L);if(x.over&&!ovr)ovr=nm;n+=x.added;S.clFilled=S.clFilled||{};S.clFilled[nm]=1});
@@ -4267,7 +4353,7 @@ async function clChange2(e){const t=e.target;
 async function clClick2(e){
   if(e.target.id==='clX'){document.getElementById('dlgCL').close();return}
   const b=e.target.closest('[data-cla]');if(!b)return;const a=b.dataset.cla,c=b.dataset.c;
-  if(!clAuthed&&a!=='unlock')return;
+  if(!clAuthed&&a!=='unlock'&&a!=='setup')return;if(a==='setup'){clSetup();return}
   if(a==='unlock'){clUnlock();return}
   if(a==='m1'){clMode='one';clQ='';clMsgT='';clWarn='';clRender();return}
   if(a==='mN'){clMode='many';clMsgT='';clWarn='';clChk=new Set(Object.keys(clSrc()));clRender();return}
@@ -4283,8 +4369,83 @@ async function clClick2(e){
   if(a==='delOk'){const nm=clDelC;clDelC=null;const r=S.rec&&S.rec[nm];if(!r||!(r.names||[]).length){clRender();return}
     clBusy=true;const U=clBegin();bkInt();U.items.push(clSnap(nm));const n=r.names.length;r.names=[];r.gn={};SD_ST.forEach(st=>{if(r[st]!==undefined)r[st]={}});
     S.clFilled=S.clFilled||{};S.clFilled[nm]=1;U.filledN=n;clFinish(U,'اتحذفت الأسماء');return}
+  if(a==='eg'){if(clExpC===null)clExpC=new Set();if(clExpC.has(c))clExpC.delete(c);else clExpC.add(c);clRender();return}
+  if(a==='expEnc'){clExpEnc();return}
+  if(a==='expXls'){clExpXls();return}
   if(a==='undo'){clUndo();return}}
 
+
+/* ===== تصدير/استيراد قوائم الفصول (مشفّر AES-GCM أو Excel عادي) ===== */
+function clExpList(){return Object.keys(S.rec||{}).filter(c=>clNames(c)>0).sort((x,y)=>String(x).localeCompare(String(y),undefined,{numeric:true}))}
+function clExpHtml(G,inp){const cs=clExpList();if(clExpC===null)clExpC=new Set(cs);
+  const ck=c=>'<div data-cla="eg" data-c="'+clE(c)+'" style="display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:12px;background:var(--glass-soft);border:1px solid var(--line);margin-top:6px;font-size:16px;font-weight:800;cursor:pointer"><span dir="ltr">'+clE(c)+'</span><span style="color:#64748B;font-size:13px">'+clNames(c)+' اسم</span><span style="width:24px;height:24px;border-radius:6px;border:2px solid #0F766E;text-align:center;line-height:22px;color:#fff;background:'+(clExpC.has(c)?'#0F766E':'transparent')+'">'+(clExpC.has(c)?'✓':'')+'</span></div>';
+  return'<div id="clExp" style="margin-top:26px;padding:16px;border-radius:18px;border:2px solid #6D28D9;background:var(--glass-soft)"><b style="font-size:17px">📤 تصدير قوائم الفصول</b><div class="rn" style="margin-top:6px">اختار الفصول اللي عايز تبعتها للمدرسين.</div>'
+   +(cs.length?cs.map(ck).join(''):'<p class="note">مفيش فصول فيها أسماء.</p>')
+   +'<b style="display:block;margin-top:16px">🔒 ملف مشفّر (للرفع على مكان خاص)</b><input type="password" id="clEp1" autocomplete="off" placeholder="كلمة سر الملف ('+CL_MINFILE+' حرف أو أكتر)" value="'+clE(clEP1)+'" style="'+inp+'"><input type="password" id="clEp2" autocomplete="off" placeholder="اكتب كلمة السر تاني" value="'+clE(clEP2)+'" style="'+inp+'">'
+   +'<button type="button" data-cla="expEnc" style="display:block;width:100%;box-sizing:border-box;border-radius:14px;padding:16px;font-size:17px;font-weight:900;margin-top:10px;border:0;color:#fff;cursor:pointer;background:linear-gradient(135deg,#7C3AED,#6D28D9)">🔒 تصدير ملف مشفّر</button>'
+   +'<b style="display:block;margin-top:18px">📄 Excel عادي (بدون حماية)</b><button type="button" data-cla="expXls" style="display:block;width:100%;box-sizing:border-box;border-radius:14px;padding:16px;font-size:17px;font-weight:900;margin-top:10px;border:0;color:#fff;cursor:pointer;background:linear-gradient(135deg,#0D9488,#0F766E)">📄 تصدير Excel</button>'
+   +'<div style="margin-top:8px;font-size:13px;color:#B45309;font-weight:800">الـExcel العادي فيه الأسماء مكشوفة. ما تبعتوش إلا لمدرس تثق فيه.</div></div>'}
+function clExpData(){const c={};clExpList().forEach(k=>{if(clExpC&&clExpC.has(k)){const r=S.rec&&S.rec[k];if(r&&r.names&&r.names.length)c[k]=r.names.slice()}});return c}
+async function clAesKey(pw,salt,it,use){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(pw)),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},k,{name:'AES-GCM',length:256},false,[use])}
+async function clEncrypt(obj,pw){const salt=clRnd(16),iv=clRnd(12),it=200000,key=await clAesKey(pw,salt,it,'encrypt');
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj))));
+  return JSON.stringify({gq:1,s:clB64(salt),iv:clB64(iv),it,ct:clB64(ct)})}
+async function clDecrypt(txt,pw){let o;try{o=JSON.parse(txt)}catch(e){throw new Error('fmt')}
+  if(!o||o.gq!==1||!o.s||!o.iv||!o.ct||!(o.it>=100000&&o.it<=1000000))throw new Error('fmt');
+  let pt;try{const key=await clAesKey(pw,clUnB64(o.s),o.it,'decrypt');pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:clUnB64(o.iv)},key,clUnB64(o.ct))}catch(e){throw new Error('pw')}
+  return JSON.parse(new TextDecoder().decode(pt))}
+function clOut(blob,name){const rd=new FileReader();rd.onload=()=>{const b64=String(rd.result).split(',')[1]||'';
+  if(window.AndroidSave&&AndroidSave.share){try{AndroidSave.share(name,blob.type,b64)}catch(e){}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000)}};rd.readAsDataURL(blob)}
+async function clExpEnc(){const d=clExpData(),n=Object.keys(d).length;
+  if(!n){clMsg('اختار فصل واحد على الأقل.');return}
+  if(clEP1.length<CL_MINFILE){clMsg('كلمة سر الملف لازم '+CL_MINFILE+' حرف أو أكتر.');return}
+  if(clEP1!==clEP2){clMsg('الكلمتين مش زي بعض.');return}
+  if(!(window.crypto&&crypto.subtle)){clMsg('التشفير مش متاح على الجهاز ده.');return}
+  try{clMsg('بجهّز الملف...');const t=await clEncrypt({v:1,c:d},clEP1);clOut(new Blob([t],{type:'application/json'}),'قوائم-الفصول-مشفّر.json');clEP1='';clEP2='';clMsg('الملف جاهز ('+n+' فصل). كلمة السر ما اتحفظتش في أي مكان.');const a=document.getElementById('clEp1'),b=document.getElementById('clEp2');if(a)a.value='';if(b)b.value=''}catch(e){console.error(e);clMsg('ما قدرتش أجهّز الملف.')}}
+function clExpXls(){const d=clExpData(),ks=Object.keys(d);if(!ks.length){clMsg('اختار فصل واحد على الأقل.');return}
+  const rows=[['الفصل','اسم الطالب']];ks.forEach(k=>d[k].forEach(nm=>rows.push([k,nm])));
+  try{clOut(clXlsx([{name:'قوائم الفصول',rows}]),'قوائم-الفصول.xlsx');clMsg('ملف Excel جاهز ('+ks.length+' فصل). الأسماء فيه مكشوفة.')}catch(e){clMsg('ما قدرتش أجهّز الملف.')}}
+/* استيراد من المدرس: بياخد فصول جدوله بس */
+function clImpMsg(t,bad){const m=document.getElementById('ciMsg');if(m){m.textContent=t;m.style.color=bad?'#DC2626':'var(--blue)'}}
+function clImpApply(m){const tt=clTT(),c={};let dead=0;
+  Object.keys(m||{}).forEach(k0=>{const k=clNorm(k0);if(!clIs(k)||!Array.isArray(m[k0]))return;if(!clIsOpen()&&!tt[k]){dead++;return}
+    const L=m[k0].map(x=>String(x==null?'':x).replace(/\s+/g,' ').trim().slice(0,60)).filter(Boolean).slice(0,200);if(L.length)c[k]=(c[k]||[]).concat(L)});
+  const ks=Object.keys(c);if(!ks.length)return{n:0,dead};
+  const old=clMGet();clMSet({c:Object.assign({},old?old.c:{},c),t:Date.now(),src:'file'});clTmp=null;clSig='';save();return{n:ks.length,dead}}
+async function clImpFile(kind,f){
+  try{let m;
+    if(kind==='enc'){const pw=(document.getElementById('ciPw')||{}).value||'';if(!pw){clImpMsg('اكتب كلمة سر الملف الأول.',1);return}
+      if(!(window.crypto&&crypto.subtle)){clImpMsg('فك التشفير مش متاح على الجهاز ده.',1);return}
+      clImpMsg('بفتح الملف...');const o=await clDecrypt(await f.text(),pw);m=o&&o.c}
+    else{clImpMsg('بقرا الملف...');if(!/\.xlsx$/i.test(f.name)){clImpMsg('الملف لازم xlsx.',1);return}const r=clBuild(await clBook(f));m=r.c}
+    const x=clImpApply(m);
+    if(!x.n)clImpMsg(x.dead?'ما لقيتش فصول من جدولك في الملف. اسحب جدولك الأول.':'ما لقيتش فصول وأسماء في الملف.',1);
+    else clImpMsg('تمام ✅ اتضافت أسماء '+x.n+' فصل من جدولك (الأسماء الموجودة ما بتتمسحش).')
+  }catch(e){clImpMsg(e&&e.message==='pw'?'كلمة السر غلط، أو الملف اتغيّر.':e&&e.message==='fmt'?'الملف ده مش ملف قوائم مشفّر.':'ما قدرتش أقرا الملف.',1)}}
+document.addEventListener('change',e=>{const t=e.target;if(t&&(t.id==='ciEnc'||t.id==='ciXls')&&t.files&&t.files[0]){const f=t.files[0];t.value='';clImpFile(t.id==='ciEnc'?'enc':'xls',f)}});
+(function(){const b=document.getElementById('setImpBtn');if(b)b.onclick=()=>{try{const d=document.getElementById('dlg2');if(d&&d.open)d.close()}catch(e){}document.getElementById('impBtn').click()}})();
+
+/* فتح زر المطور من الشعار: ضغط طويل (4 ثواني، يسامح في حركة الصباع). الضغطة القصيرة العادية بتفتح القايمة */
+const CL_LP=4000,CL_DRIFT=40;
+(function(){const lg=document.querySelector('.hdr-logo');if(!lg)return;
+  let t=null,x0=0,y0=0,on=false;
+  const im=lg.querySelector('img');if(im){im.draggable=false;im.setAttribute('draggable','false')}
+  const reveal=()=>{window.__logoLP=true;setTimeout(()=>{window.__logoLP=false},1500);try{document.body.classList.remove('railopen')}catch(e){}clEntry(true);try{toast('<b>تم فتح وضع المطور</b>')}catch(e){}};
+  const stop=()=>{clearTimeout(t);t=null;on=false};
+  const start=(x,y)=>{if(on)return;on=true;x0=x;y0=y;clearTimeout(t);t=setTimeout(()=>{t=null;if(on){on=false;reveal()}},CL_LP)};
+  const move=(x,y)=>{if(on&&Math.hypot(x-x0,y-y0)>CL_DRIFT)stop()};
+  const end=()=>stop();
+  lg.addEventListener('touchstart',e=>{const q=e.touches[0];if(q)start(q.clientX,q.clientY)},{passive:true});
+  lg.addEventListener('touchmove',e=>{const q=e.touches[0];if(q)move(q.clientX,q.clientY)},{passive:true});
+  lg.addEventListener('touchend',end);
+  lg.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')start(e.clientX,e.clientY)});
+  lg.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')move(e.clientX,e.clientY)});
+  lg.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')end()});
+  lg.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')stop()});
+  /* مفيش إلغاء عند pointercancel/touchcancel: أندرويد بيلغي اللمسة لما بيبدأ قايمة الضغط الطويل أو سحب الصورة */
+  ['contextmenu','selectstart','dragstart'].forEach(ev=>lg.addEventListener(ev,e=>e.preventDefault()))})();
+clEntry(false);
 /* ---- زرار الشريط ---- */
 (function(){const bt=document.getElementById('clAddBtn');if(bt)bt.onclick=()=>clOpen()})();
 window.__cls={clXlsx,clBook,clBuild,clAuto,clMGet,clPut,clTT,clOpen};
