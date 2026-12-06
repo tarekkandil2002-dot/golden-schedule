@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="golden-ver" content="189">
+<meta name="golden-ver" content="190">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2242,7 +2242,7 @@ $('#wSkip').onclick=()=>$('#dlgW').close();
 $('#sGuide').onclick=()=>{$('#dlg2').close();wOpen()};
 /* ---- نسخة احتياطية / استرجاع ---- */
 function bkMsg(t){const m=$('#bMsg');if(m&&$('#dlgB').open){m.style.color='';m.textContent=t}else toast(t)}
-const APPV='189';
+const APPV='190';
 $('#appVer').textContent=+APPV>=100?'1.'+(+APPV-99):'v'+APPV;
 function bkMark(){S.lastBk=Date.now();S.lastBackup=todayISO();save();bkWhenShow();try{bkDot()}catch(e){}}
 function bkWhenShow(){const e=$('#bkWhen');if(!e)return;e.textContent=S.lastBk?'آخر نسخة احتياطية: '+new Date(S.lastBk).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'لسه مفيش نسخة احتياطية اتعملت.'}
@@ -3875,7 +3875,7 @@ function rail(){
   document.addEventListener('close',e=>{const i=DS.indexOf(e.target);if(i>=0){DS.splice(i,1);rehost();B.classList.remove('railopen','secopen')}},true);
 }
 /* ---- تحديث البرنامج من جوه التطبيق (APK بس): تنزيل نسخة جديدة، فحص، تطبيق بموافقة، ورجوع للنسخة اللي قبلها ---- */
-const APP_VER=189;
+const APP_VER=190;
 const UPD=window.AndroidUpd||null;
 let updPend=null;
 function updInfo(){try{return JSON.parse(UPD.info())}catch(e){return{}}}
@@ -5121,6 +5121,7 @@ function licWipe(){localStorage.removeItem('ghs3_lic')}
 /* ===== 1.63: زر «تحديث البرنامج» + سطر «الترخيص» في الإعدادات =====
    التحديث شغّال فعلاً. الترخيص/الإيقاف مقفولين بـ flags في lic.js (LIC_ENFORCE=false) */
 var UPD_KEY='ghs3_updurl';
+var UPD_REL='https://github.com/tarekkandil2002-dot/golden-schedule/releases/latest';
 var UPD_DEF='https://github.com/tarek-app/golden/releases/latest/download/version.json';
 
 var X_UPD=null,X_PCT=0,X_BUSY=0;
@@ -5169,7 +5170,7 @@ function exMount(){
     if(save)body.insertBefore(w,save);else body.appendChild(w);
   }
   if(!window.AndroidApk){var _ur=document.getElementById('upRow');if(_ur)_ur.style.display='none';var _ub=document.getElementById('upBox');if(_ub)_ub.style.display='none'}
-  document.getElementById('upRow').onclick=function(){var b=document.getElementById('upBox');b.style.display=(b.style.display==='block'?'none':'block');if(b.style.display==='block')updCheck()};
+  document.getElementById('upRow').onclick=function(){var b=document.getElementById('upBox');b.style.display=(b.style.display==='block'?'none':'block');if(b.style.display==='block')updHome()};
   document.getElementById('licRow').onclick=function(){var b=document.getElementById('licBox');b.style.display=(b.style.display==='block'?'none':'block');if(b.style.display==='block')licRender()};
   (function(){var r=document.getElementById('licRow'),t=null;
     var dn=function(){t=setTimeout(function(){ownerGate()},1200)};
@@ -5187,18 +5188,19 @@ function updBadge(t,cls){var b=document.getElementById('upBadge');if(!b)return;i
 function updHome(msg){
   updBadge('',0);
   updRender('<div class="uln">النسخة الحالية: <b>1.'+(APP_VER-99)+'</b></div>'+
-    '<div class="uln mute">'+(msg||(updNative()?'اضغط للفحص':'التحديث شغال جوه تطبيق الأندرويد بس'))+'</div>'+
-    '<button id="upBtn" type="button">فحص التحديث</button>'+
+    '<div class="uln mute">'+(msg||'افتح صفحة النسخ ونزّل أحدث ملف')+'</div>'+
+    '<button id="upBtn" type="button">تنزيل النسخة الجديدة</button>'+
     '<div class="uln mute" style="margin-top:8px">رابط التحديث (بيتحفظ على الجهاز)</div>'+
     '<input id="upUrlIn" value="'+updEsc(updUrl())+'">'+
     '<button id="upBtn2" type="button">حفظ الرابط</button>');
   var b=document.getElementById('upBtn');if(b)b.onclick=updCheck;
-  var s=document.getElementById('upBtn2');if(s)s.onclick=function(){var v=document.getElementById('upUrlIn').value.trim();if(!/^https?:\/\//.test(v)){updHome('الرابط لازم يبدأ بـ https://');return}updSetUrl(v);updHome('الرابط اتحفظ ✓');updCheck()};
+  var s=document.getElementById('upBtn2');if(s)s.onclick=function(){var v=document.getElementById('upUrlIn').value.trim();if(!/^https?:\/\//.test(v)){updHome('الرابط لازم يبدأ بـ https://');return}updSetUrl(v);updHome('الرابط اتحفظ ✓')};
 }
 function updCheck(){
-  if(!updNative()){updHome('التحديث شغال جوه تطبيق الأندرويد بس');return}
-  updRender('<div class="uln mute">بيفحص…</div>');updBadge('',0);
-  try{updNative().check(updUrl(),'__updInfo')}catch(e){updHome('الفحص مش متاح: '+e)}
+  var a=document.createElement('a');a.href=UPD_REL;a.rel='noopener';
+  document.body.appendChild(a);
+  try{a.click()}catch(e){}
+  setTimeout(function(){try{a.remove()}catch(e){}},1000);
 }
 window.__updInfo=function(txt){
   var j=null;try{j=JSON.parse(txt)}catch(e){}
