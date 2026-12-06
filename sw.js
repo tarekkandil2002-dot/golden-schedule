@@ -1,11 +1,12 @@
-const CACHE_NAME='golden-schedule-v69';
-const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
+const CACHE_NAME='golden-schedule-1.90';
+const FILES=['./','./index.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE_NAME).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 // الكاش أولاً: التطبيق يفتح فوراً من الموبايل حتى من غير نت، وبيتحدّث في الخلفية لما يكون في نت
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
   const pn=new URL(e.request.url).pathname;if(/\.json$/.test(pn)&&!/manifest\.json$/.test(pn))return;
+  if(/[?&]__vc=/.test(new URL(e.request.url).search))return;
   e.respondWith((async()=>{
     const cache=await caches.open(CACHE_NAME);
     const hit=await cache.match(e.request,{ignoreSearch:true});
