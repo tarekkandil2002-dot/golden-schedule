@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="golden-ver" content="190">
+<meta name="golden-ver" content="191">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2242,7 +2242,7 @@ $('#wSkip').onclick=()=>$('#dlgW').close();
 $('#sGuide').onclick=()=>{$('#dlg2').close();wOpen()};
 /* ---- نسخة احتياطية / استرجاع ---- */
 function bkMsg(t){const m=$('#bMsg');if(m&&$('#dlgB').open){m.style.color='';m.textContent=t}else toast(t)}
-const APPV='190';
+const APPV='191';
 $('#appVer').textContent=+APPV>=100?'1.'+(+APPV-99):'v'+APPV;
 function bkMark(){S.lastBk=Date.now();S.lastBackup=todayISO();save();bkWhenShow();try{bkDot()}catch(e){}}
 function bkWhenShow(){const e=$('#bkWhen');if(!e)return;e.textContent=S.lastBk?'آخر نسخة احتياطية: '+new Date(S.lastBk).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'لسه مفيش نسخة احتياطية اتعملت.'}
@@ -3875,7 +3875,7 @@ function rail(){
   document.addEventListener('close',e=>{const i=DS.indexOf(e.target);if(i>=0){DS.splice(i,1);rehost();B.classList.remove('railopen','secopen')}},true);
 }
 /* ---- تحديث البرنامج من جوه التطبيق (APK بس): تنزيل نسخة جديدة، فحص، تطبيق بموافقة، ورجوع للنسخة اللي قبلها ---- */
-const APP_VER=190;
+const APP_VER=191;
 const UPD=window.AndroidUpd||null;
 let updPend=null;
 function updInfo(){try{return JSON.parse(UPD.info())}catch(e){return{}}}
@@ -5185,23 +5185,77 @@ function exMount(){
 /* ---------- التحديث ---------- */
 function updRender(html){var e=document.getElementById('upBody');if(e)e.innerHTML=html}
 function updBadge(t,cls){var b=document.getElementById('upBadge');if(!b)return;if(!t){b.style.display='none';return}b.style.display='';b.textContent=t;b.className='badge'+(cls?' '+cls:'')}
+var UPD_API='https://api.github.com/repos/tarekkandil2002-dot/golden-schedule/releases/latest';
+var GH_KEY='ghs3_ghrel',GH_TTL=10*60e3;
+function updOpenRel(){
+  try{var a=document.createElement('a');a.href=UPD_REL;a.rel='noopener';document.body.appendChild(a);a.click();
+    setTimeout(function(){try{a.remove()}catch(e){}},1000)}catch(e){}
+}
+function ghCache(){
+  try{var o=JSON.parse(localStorage.getItem(GH_KEY)||'{}');if(o&&o.url&&(Date.now()-o.at)<GH_TTL)return o}catch(e){}
+  return null;
+}
+function ghPut(o){try{localStorage.setItem(GH_KEY,JSON.stringify(o))}catch(e){}}
 function updHome(msg){
   updBadge('',0);
   updRender('<div class="uln">النسخة الحالية: <b>1.'+(APP_VER-99)+'</b></div>'+
-    '<div class="uln mute">'+(msg||'افتح صفحة النسخ ونزّل أحدث ملف')+'</div>'+
-    '<button id="upBtn" type="button">تنزيل النسخة الجديدة</button>'+
-    '<div class="uln mute" style="margin-top:8px">رابط التحديث (بيتحفظ على الجهاز)</div>'+
-    '<input id="upUrlIn" value="'+updEsc(updUrl())+'">'+
-    '<button id="upBtn2" type="button">حفظ الرابط</button>');
-  var b=document.getElementById('upBtn');if(b)b.onclick=updCheck;
-  var s=document.getElementById('upBtn2');if(s)s.onclick=function(){var v=document.getElementById('upUrlIn').value.trim();if(!/^https?:\/\//.test(v)){updHome('الرابط لازم يبدأ بـ https://');return}updSetUrl(v);updHome('الرابط اتحفظ ✓')};
+    '<div class="uln mute">'+(msg||'بينزّل أحدث نسخة من صفحة النسخ')+'</div>'+
+    '<button id="upBtn" type="button">تنزيل النسخة الجديدة</button>');
+  var b=document.getElementById('upBtn');if(b)b.onclick=function(){updCheck(true)};
 }
-function updCheck(){
-  var a=document.createElement('a');a.href=UPD_REL;a.rel='noopener';
-  document.body.appendChild(a);
-  try{a.click()}catch(e){}
-  setTimeout(function(){try{a.remove()}catch(e){}},1000);
+function updCheck(manual){
+  if(!updNative()){updOpenRel();return}
+  if(manual!==true)return;
+  var c=ghCache();
+  if(c){updGotRel(c);return}
+  updRender('<div class="uln mute">بيدوّر على أحدث نسخة…</div>');
+  try{updNative().check(UPD_API,'__ghRel')}catch(e){updFail('net',String(e))}
 }
+window.__ghRel=function(txt){
+  var j=null;try{j=JSON.parse(txt)}catch(e){}
+  if(!j||j.ok===false){updFail('net',(j&&j.err)||txt||'');return}
+  var rel=null;try{rel=JSON.parse(j.body||'')}catch(e){}
+  if(!rel||!rel.assets){updFail('api');return}
+  var a=null,i,n;
+  for(i=0;i<rel.assets.length;i++){n=String((rel.assets[i]||{}).name||'');if(/\.apk$/i.test(n)){a=rel.assets[i];break}}
+  if(!a){updFail('noapk');return}
+  var m=/(\d+\.\d+)/.exec(String(rel.tag_name||'')+' '+String(a.name||''));
+  var o={v:m?parseFloat(m[1]):0,url:a.browser_download_url,file:a.name,size:parseInt(a.size,10)||0,at:Date.now()};
+  if(!o.url){updFail('api');return}
+  ghPut(o);updGotRel(o);
+};
+function updGotRel(o){
+  var cur=parseFloat('1.'+(APP_VER-99))||0;
+  X_UPD={v:o.v,name:(o.v?String(o.v):''),size:o.size,url:o.url,file:o.file};
+  if(!o.v||o.v<=cur){
+    updBadge('',0);
+    updRender('<div class="uln">النسخة الحالية: <b>1.'+(APP_VER-99)+'</b></div>'+
+      '<div class="uln mute">إنت على أحدث نسخة ✓'+(o.v?(' ('+o.v+')'):'')+'</div>'+
+      '<button id="upBtn" type="button">افتح صفحة النسخ</button>');
+    var b=document.getElementById('upBtn');if(b)b.onclick=updOpenRel;
+    return;
+  }
+  updBadge('جديد '+(o.v||''),0);
+  updDownload();
+}
+function updFail(kind,err){
+  var e=String(err||'');
+  if(kind==='net'&&!/UnknownHost|Connect|Timeout|Socket|SSL|Network|resolve|bad url|too big/i.test(e))kind='api';
+  var msg=kind==='down'?'التحميل وقف. جرّب تاني.'
+    :kind==='noapk'?'النسخة الجديدة على الموقع مفيهاش ملف تطبيق.'
+    :kind==='net'?'مفيش نت. جرّب تاني لما يكون فيه اتصال.'
+    :'ما قدرتش أشوف النسخة الجديدة. جرّب تاني بعد شوية.';
+  updRender('<div class="uln">'+msg+'</div>'+
+    '<button id="upBtn" type="button">'+(kind==='down'?'جرّب تاني':'افتح صفحة النسخ')+'</button>');
+  var b=document.getElementById('upBtn');
+  if(b)b.onclick=(kind==='down')?updDownload:updOpenRel;
+  if(kind==='api')updOpenRel();
+}
+function updWatch(){
+  if(!X_BUSY)return;
+  if(Date.now()-(window.__updAt||0)>120000){X_BUSY=0;updFail('down')}
+}
+setInterval(updWatch,15000);
 window.__updInfo=function(txt){
   var j=null;try{j=JSON.parse(txt)}catch(e){}
   if(!j||j.ok===false){updHome('الفحص ماعرفش يوصل: '+((j&&j.err)||txt||'خطأ'));return}
@@ -5220,20 +5274,20 @@ window.__updInfo=function(txt){
 }
 function updDownload(){
   if(!X_UPD||!updNative())return;
-  var name=(X_UPD.name?('golden-v'+String(X_UPD.name).replace(/\./g,'')+'.apk'):'golden-update.apk');
-  UPDP=0;X_BUSY=1;
+  var name=(X_UPD.file||(X_UPD.name?('golden-v'+String(X_UPD.name).replace(/\./g,'')+'.apk'):'golden-update.apk'));
+  UPDP=0;X_BUSY=1;window.__updAt=Date.now();
   updRender('<div class="uln">جاري تنزيل '+(X_UPD.name||'التحديث')+' … <b id="upPct">0%</b></div><div id="upProg"><i id="upBar"></i></div><div class="uln mute" id="upSz">استنى شوية…</div>');
-  try{updNative().download(X_UPD.url||updUrl(),name,'__updDone')}catch(e){updRender('<div class="uln">التنزيل مش متاح: '+updEsc(e)+'</div>')}
+  try{updNative().download(X_UPD.url,name,'__updDone')}catch(e){X_BUSY=0;updFail('down')}
 }
 window.__updProg=function(p){
-  X_PCT=p||0;var b=document.getElementById('upBar'),t=document.getElementById('upPct'),s=document.getElementById('upSz');
+  X_PCT=p||0;window.__updAt=Date.now();var b=document.getElementById('upBar'),t=document.getElementById('upPct'),s=document.getElementById('upSz');
   if(b)b.style.width=Math.max(1,Math.min(100,X_PCT))+'%';
   if(t)t.textContent=Math.round(X_PCT)+'%';
   if(s&&X_UPD&&X_UPD.size)s.textContent=(Math.round(X_UPD.size*X_PCT/100/1048576*10)/10)+' من '+Math.round(X_UPD.size/1048576)+' ميجا';
 };
 window.__updDone=function(txt){
   X_BUSY=0;var j=null;try{j=JSON.parse(txt)}catch(e){}
-  if(!j||j.ok===false){updRender('<div class="uln">التنزيل فشل: '+updEsc((j&&j.err)||txt||'')+'</div><button id="upBtn" type="button">جرّب تاني</button>');var b=document.getElementById('upBtn');if(b)b.onclick=updDownload;return}
+  if(!j||j.ok===false){X_BUSY=0;updFail('down');return}
   updRender('<div class="uln">التنزيل خلص ✓ <b>'+updEsc(j.name||'')+'</b></div>'+
     '<div class="uln mute">دوس «تثبيت» ووافق على شاشة أندرويد.</div>'+
     '<button id="upBtn" type="button">تثبيت</button>');
