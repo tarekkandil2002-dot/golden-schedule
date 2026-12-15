@@ -2066,17 +2066,31 @@ let _wkRetry=0;
 function wkNoStr(sISO){try{const K=window.__rec,recs=S.rec||{};let k0=null;
   if(!K){if(!_wkRetry){_wkRetry=1;setTimeout(()=>{try{updateWeekUI()}catch(e){}},400)}return''}
   const sat=d=>{const x=new Date(d.getTime());x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+1)%7));return x};
-  for(const k of (S.myCls||[]).concat(Object.keys(recs))){const q=recs[k];if(q&&q.start){k0=k;break}}
+  const toD=v=>{if(v==null||v==='')return null;if(v instanceof Date)return isNaN(v.getTime())?null:v;
+    if(typeof v==='number'){const d=new Date(v);return isNaN(d.getTime())?null:d}
+    const s=String(v).trim();
+    let m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s); if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+    m=/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/.exec(s); if(m)return new Date(+m[3],+m[2]-1,+m[1]);
+    const d=new Date(s); return isNaN(d.getTime())?null:d};
   /* ٣.١٨.٢: الرقم بيظهر دايماً — أي يوم بداية (بيتظبط على سبت الأسبوع)، وأسبوع الإجازة كمان،
-     ولو مفيش تاريخ بداية خالص بنعد من ١ سبتمبر بداية العام الدراسي. الترقيم بيفضل لكل فصل دراسي لوحده. */
-  let st=k0?recs[k0].start:'';
-  if(!st){const d=new Date(),y=d.getMonth()>=6?d.getFullYear():d.getFullYear()-1;st=y+'-09-01'}
-  const b0=new Date(st+'T00:00:00');if(isNaN(b0.getTime()))return'';
-  const shown=new Date(sISO+'T00:00:00');if(isNaN(shown.getTime()))return'';
-  let base=sat(b0);
-  /* ٣.١٨.٣: مفيش إعادة ترقيم تلقائية في الترم التاني — الترقيم كله من تاريخ البداية المحفوظ،
-     فأول ما يغيّر التاريخ لبداية الترم التاني الرقم يرجع ١ ويعد من هناك. */
-  const n=Math.round((shown.getTime()-base.getTime())/604800000)+1;
+     ولو مفيش تاريخ بداية خالص بنعد من ١ سبتمبر بداية العام الدراسي. */
+  let st='';
+  try{if(S.from)st=S.from}catch(e){}
+  for(const k of (S.myCls||[]).concat(Object.keys(recs))){const q=recs[k];if(q&&q.start){k0=k;break}}
+  if(!toD(st))st=k0?recs[k0].start:'';
+  /* ٣.١٨.٤: لو تاريخ البداية مش في سجل الفصل، بندوّر عليه في أي مكان تاني البرنامج بيحفظه فيه
+     (إعدادات العام، «من تاريخ»، أو أي سجل قديم) — عشان الرقم يفضل صح مهما كان مكانه */
+  if(!toD(st)){
+    const cands=[];
+    try{const I=S.info||{};cands.push(I.st,I.y_start)}catch(e){}
+    try{cands.push(S.from)}catch(e){}
+    try{for(const k in recs){const q=recs[k]||{};for(const kk in q){if(/^(start|st|st0|begin|bd|from)$/i.test(kk))cands.push(q[kk])}}}catch(e){}
+    for(let q=0;q<cands.length;q++){if(toD(cands[q])){st=cands[q];break}}
+  }
+  let b0=toD(st);
+  if(!b0){const d=new Date(),y=d.getMonth()>=6?d.getFullYear():d.getFullYear()-1;b0=new Date(y,8,1)}
+  const shown=toD(sISO); if(!shown)return'';
+  const n=Math.round((sat(shown).getTime()-sat(b0).getTime())/604800000)+1;
   if(!isFinite(n)||n<1)return'';
   return' ('+n+')';
 }catch(e){return''}}
@@ -2359,7 +2373,7 @@ $('#setBtn').onclick=()=>{stageUI();const i=S.info;
     +'<b style="color:#D97706;display:block;margin:14px 0 4px">☕ الفسحة</b>'+['m','x','e'].map(k=>'<div class="row" style="margin-bottom:6px"><span>'+SI[k]+' '+SHN[k]+'</span><input type="time" data-bs="'+k+'" value="'+((S.brk[k]||{}).s||'')+'"><input type="time" data-be="'+k+'" value="'+((S.brk[k]||{}).e||'')+'"></div>').join('');
   $('#dlg2').showModal()};
 $('#sCancel').onclick=$('#sCloseTop').onclick=()=>$('#dlg2').close();
-$('#sSave').onclick=()=>{
+$('#sSave').onclick=()=>{try{S.from=$('#fFrom').value||defFrom();S.until=$('#fUntil').value||defUntil();save();updateWeekUI()}catch(e){}
   const rd=(a,sk,ek)=>a.map((p,k)=>({start:$('[data-'+sk+'="'+k+'"]').value,end:$('[data-'+ek+'="'+k+'"]').value}));
   const np=rd(S.periods,'s','e'),ne=rd(S.periodsE,'es','ee'),nx=rd(S.periodsX,'xs','xe');
   for(const [arr,nm] of [[np,'الصباحي'],[nx,'الممتد'],[ne,'المسائي']])for(let k=0;k<arr.length;k++)if(!arr[k].start||!arr[k].end||mins(arr[k].end)<=mins(arr[k].start)){$('#err2').textContent='راجع مواعيد الحصة '+(k+1)+' ('+nm+'): النهاية لازم تكون بعد البداية.';return}
@@ -4968,7 +4982,7 @@ function bind(){
     if(t.dataset.lbl!==undefined){const k=t.dataset.lbl;if(t.dataset.o!==undefined&&v===t.dataset.o)return;r.lbl[k]=v;const m=/^mx([0-3])$/.exec(k);if(m&&v!==''&&!isNaN(parseFloat(arDig(v)))){r.mx[+m[1]]=parseFloat(arDig(v));}save();if(m)rRender()}});
   $('#rBody').onchange=async e=>{const r=R(RC),t=e.target;
     if(t.id==='tE1'||t.id==='tS2'||t.id==='tE2'){if(t.value||t.id==='tE2'){S.terms=Object.assign({},S.terms||{});S.terms[t.id==='tE1'?'e1':t.id==='tS2'?'s2':'e2']=t.value;save();RB=0;rRender()}return}
-    if(t.id==='rStart'){if(t.value){const d=new Date(t.value+'T12:00:00');if(d.getDay()!==6&&!(await gConfirm('التاريخ ده مش يوم سبت. تكمل؟'))){t.value=r.start;return}r.start=t.value;save()}return}
+    if(t.id==='rStart'){if(t.value){const d=new Date(t.value+'T12:00:00');if(d.getDay()!==6&&!(await gConfirm('التاريخ ده مش يوم سبت. تكمل؟'))){t.value=r.start;return}r.start=t.value;save();try{updateWeekUI()}catch(e){}}return}
     if(t.dataset.wd!==undefined){const c=+t.dataset.wd;if(!t.value)return;r.shift=r.shift||{};const cur=wkInfo(r,c).s,nw=new Date(t.value+'T12:00:00'),dd=Math.round((nw-new Date(iso(cur)+'T12:00:00'))/864e5);r.shift[c]=(r.shift[c]||0)+dd;save();rRender();return}
     if(t.dataset.vc!==undefined){const c=+t.dataset.vc,i=r.vac.indexOf(c);if(t.checked&&i<0)r.vac.push(c);else if(!t.checked&&i>=0)r.vac.splice(i,1);save();rRender();return}
     if(t.id==='rTot'){r.tot=t.checked;save();rRender();return}
@@ -5052,7 +5066,7 @@ async function importNames(f){if(!f)return;const m=$('#rMsg');
 
 function calOfWeek(r,n){let w=0;for(let c=0;c<calW(r)+8;c++){if(!r.vac.includes(c)){w++;if(w===n)return c}}return 0}
 function resetDerived(r){r.shift={};r.wko={};Object.keys(r.lbl).forEach(k=>{if(/^(dn|wk|dy|wn)/.test(k))delete r.lbl[k]})}
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='stD'&&e.target.value&&RC){const r=R(RC);r.start=e.target.value;resetDerived(r);save();rRender()}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='stD'&&e.target.value&&RC){const r=R(RC);r.start=e.target.value;resetDerived(r);save();rRender();try{updateWeekUI()}catch(e){}}});
 
 function addPop(kind){const r=R(RC),isW=kind==='weak',cap=isW?26:80,key=isW?'n':'name';
   const old=document.getElementById('addpop');if(old)old.remove();
