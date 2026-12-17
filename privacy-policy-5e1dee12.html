@@ -53,7 +53,7 @@ Effective date: 10 December 2026 &middot; Last updated: 10 December 2026
 <h2>3. When information leaves your device</h2>
 <p>Only these features use the internet, and only when you use them:</p>
 <ul>
-  <li><strong>Reading a class list from a photo.</strong> By default the text is recognised on your phone by a recognition library that ships inside the app, so the photo does not leave your device. If you add your own Google Gemini API key in the app settings, the photo you select is sent to Google's Gemini API (<code>generativelanguage.googleapis.com</code>) so the names can be extracted. For that request, Google LLC acts as our data processor and handles the photo only to return the extracted text; Google's own privacy policy also applies to it. You can avoid this entirely by not adding a key and by typing the names instead.</li>
+  <li><strong>Reading a class list from a photo.</strong> This feature uses Google's Gemini API, not a text recogniser on your phone. To use it, you add your own Google Gemini API key in the app settings; the photo you select is then sent to Google's Gemini API (<code>generativelanguage.googleapis.com</code>) so the names can be extracted. For that request, Google LLC acts as our data processor and handles the photo only to return the extracted text; Google's own privacy policy also applies to it. Without a key the photo reading feature is not available, and you type the names by hand instead.</li>
   <li><strong>Voice input.</strong> The microphone is used only while you hold or tap the voice button. Speech is handled by your device's speech-recognition service, which may be provided by Google or by your phone manufacturer.</li>
 </ul>
 <p>In the version distributed through app stores, the in-app updater is switched off, so the app does not contact any server to check for a new version.</p>
@@ -66,7 +66,6 @@ Effective date: 10 December 2026 &middot; Last updated: 10 December 2026
   <li>Start at boot - so reminders keep working after a restart.</li>
   <li>Vibrate - reminder feedback.</li>
 </ul>
-<p>The store version does not ask for the install-packages permission, because it cannot install updates by itself.</p>
 
 <h2>5. Backups</h2>
 <p>You can export a backup file. The file is created on your device and saved wherever you choose. If you set a password, the file is encrypted before it is saved, and we cannot open it.</p>
@@ -114,7 +113,7 @@ Effective date: 10 December 2026 &middot; Last updated: 10 December 2026
 <h2>3. إمتى المعلومات بتسيب جهازك</h2>
 <p>الميزتين دول بس بيستخدموا الإنترنت، وبس لما تستخدمهم:</p>
 <ul>
-  <li><strong>قراءة قايمة الفصل من صورة.</strong> في الوضع العادي، النص بيتقرأ على موبايلك بمكتبة قراءة جوه البرنامج نفسه، فالصورة مش بتسيب جهازك. لو ضفت مفتاح Google Gemini بتاعك في إعدادات البرنامج، الصورة اللي بتختارها بتتبعت لـ Gemini API (<code>generativelanguage.googleapis.com</code>) عشان يستخرج الأسماء. في الطلب ده، شركة Google LLC بتعمل معالج بيانات لنا، وبتستخدم الصورة لاستخراج النص بس، وسياسة خصوصية Google نفسها بتنطبق عليها. وتقدر تتجنب ده خالص لو مدخلتش مفتاح وكتبت الأسماء بإيدك.</li>
+  <li><strong>قراءة قايمة الفصل من صورة.</strong> الميزة دي بتستخدم Gemini API بتاع جوجل، مش قراءة على موبايلك. عشان تستخدمها بتضيف مفتاح Google Gemini بتاعك في إعدادات البرنامج، وبعدها الصورة اللي بتختارها بتتبعت لـ Gemini API (<code>generativelanguage.googleapis.com</code>) عشان يستخرج الأسماء. في الطلب ده، شركة Google LLC بتعمل معالج بيانات لنا، وبتستخدم الصورة لاستخراج النص بس، وسياسة خصوصية Google نفسها بتنطبق عليها. ومن غير مفتاح، ميزة قراءة الصور مش متاحة، وبتكتب الأسماء بإيدك بدلها.</li>
   <li><strong>الإدخال الصوتي.</strong> الميكروفون بيشتغل بس وقت ما تضغط أو تلمس زرار الصوت. الكلام بيتعالج في خدمة التعرف على الكلام بتاعة جهازك، اللي ممكن تكون من Google أو من مصنّع الموبايل.</li>
 </ul>
 <p>في النسخة اللي بتتنشر على المتاجر، التحديث من داخل البرنامج مقفول، فالبرنامج مش بيكلم أي سيرفر يتأكد من نسخة جديدة.</p>
@@ -127,7 +126,6 @@ Effective date: 10 December 2026 &middot; Last updated: 10 December 2026
   <li>التشغيل مع بدء الجهاز - عشان التنبيهات تفضل شغالة بعد إعادة التشغيل.</li>
   <li>الاهتزاز - تنبيه الحصة.</li>
 </ul>
-<p>نسخة المتجر مش بتطلب إذن تثبيت الحزم، لأنها مش بتثبت تحديثات بنفسها.</p>
 
 <h2>5. النسخ الاحتياطي</h2>
 <p>تقدر تصدّر ملف نسخة احتياطية. الملف بيتعمل على جهازك وبيتحفظ في المكان اللي تختاره. ولو حطيت كلمة سر، الملف بيتشفّر قبل ما يتحفظ، وإحنا مش قادرين نفتحه.</p>
